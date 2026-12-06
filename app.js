@@ -803,21 +803,26 @@
     } else {
       let deck;
       if (section.widget === "stack") {
-        // Curate high-clarity visual cards for the Short Content swipe-up showcase (keep first crisp Drive + YouTube Shorts)
-        const firstDrive = lists.main[0];
-        const ytShorts = lists.main.filter((it) => it.platform === "shorts" || it.platform === "youtube");
-        deck = [firstDrive, ...ytShorts].filter(Boolean).slice(0, 6);
-      } else if (section.widget === "peek") {
-        // Curate 1 flagship poster from each series + existing highlights for a crisp 8-card carousel
+        // Feature the 6 sharpest animated Short Content reels in the interactive swipe-up stack
         deck = [
-          lists.main[0],  // LUMÈA
-          lists.main[3],  // AURA
-          lists.main[6],  // KURO
-          lists.main[9],  // VOLT
-          lists.main[1],  // LUMÈA Deep Glow
-          lists.main[4],  // AURA Skin Renewal
-          lists.main[10], // VOLT Pure Silence
-          lists.main[12], // Original Graphic #01
+          lists.main[5], // SUMI GRILL Wagyu
+          lists.main[0], // LUMÈA Serum
+          lists.main[2], // AURA Clinic
+          lists.main[3], // VOLT Tech
+          lists.main[1], // KURO Coffee
+          lists.main[4], // Studio Showreel
+        ].filter(Boolean);
+      } else if (section.widget === "peek") {
+        // Mix real Thai Photoshop works + flagship series posters in the 8-card Graphic Design carousel
+        deck = [
+          lists.main[0],  // LIVE 01
+          lists.main[3],  // LUMÈA 01
+          lists.main[15], // Ads Final
+          lists.main[6],  // KURO 01
+          lists.main[9],  // VOLT 01
+          lists.main[1],  // LIVE 02
+          lists.main[12], // AURA 01
+          lists.main[18], // Original Graphic #01
         ].filter(Boolean);
       } else {
         deck = lists.main.slice(0, Math.min(6, lists.main.length));
@@ -863,8 +868,8 @@
     const main = lists.main;
     const tiktok = lists.tiktok;
 
-    // 20 items -> 5 + 3 + 5 + 3 + 4 = 20 (zero orphans, all visible!)
-    appendRhythmicRows(g, main, [5, 3, 5, 3, 4]);
+    // 28 items -> 5 (New Shorts) + 3 (Sumi Grill) + 5 + 5 + 5 + 5 = 28 (zero orphans)
+    appendRhythmicRows(g, main, [5, 3, 5, 5, 5, 5]);
 
     const label = el("div", "group-label");
     label.dataset.i18n = "sec.03.tiktokLabel";
@@ -918,8 +923,8 @@
   function buildGalleryGraphics(section, lists) {
     const g = el("div", "gallery gallery-band");
     const main = lists.main;
-    // 4 cohesive 3-image brand series rows (3+3+3+3=12) + 7 existing graphics (3+4) = 19 zero-orphan rows!
-    appendRhythmicRows(g, main, [3, 3, 3, 3, 3, 4]);
+    // 25 items -> [3, 3, 3, 3, 3, 3, 3, 4] = 25 (zero orphans)
+    appendRhythmicRows(g, main, [3, 3, 3, 3, 3, 3, 3, 4]);
     return g;
   }
 
@@ -1314,12 +1319,14 @@
 
     const gfx = catItems(["graphics"]);
     const mot = catItems(["motion"]);
+    const sht = catItems(["shortform"]);
     const slidesData = [
-      gfx[0], // LUMÈA
-      gfx[9], // VOLT
-      gfx[3], // AURA
-      gfx[6], // KURO
-      mot[4], // Swiss Kinetic Type
+      gfx[0],  // LIVE 01
+      gfx[3],  // LUMÈA 01
+      sht[5],  // SUMI GRILL
+      gfx[15], // Ads Final
+      gfx[9],  // VOLT 01
+      mot[4],  // Swiss Kinetic Type
     ].filter((it) => it && it.thumb);
     if (!slidesData.length) return;
 

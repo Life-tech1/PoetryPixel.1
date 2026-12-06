@@ -129,6 +129,16 @@ window.PORTFOLIO_CONFIG = {
       descEn: "Fast-paced vertical edits engineered for retention on Reels, Shorts & TikTok",
       defaultAspect: "9:16",
       items: [
+        // Row 1 — Behance-grade multi-cut vertical reels (Animated WebP loops)
+        { url: "assets/shorts/short_01.webp", title: "LUMÈA — 3-Cut Serum Reveal", tag: "Beauty Reel", aspect: "9:16", type: "image" },
+        { url: "assets/shorts/short_02.webp", title: "KURO — Cold Brew Pour", tag: "F&B Reel", aspect: "9:16", type: "image" },
+        { url: "assets/shorts/short_03.webp", title: "AURA — Clinic Transformation", tag: "Clinic Reel", aspect: "9:16", type: "image" },
+        { url: "assets/shorts/short_04.webp", title: "VOLT — Whip-Pan Drop", tag: "Tech Commercial", aspect: "9:16", type: "image" },
+        { url: "assets/shorts/short_05.webp", title: "POETRY PIXEL — Creator Showreel", tag: "Studio Edit", aspect: "9:16", type: "image" },
+        // Row 2 — Sumi Grill 3-Reel Campaign Series
+        { url: "assets/shorts/short_06.webp", title: "SUMI GRILL — Wagyu Sizzle", tag: "Restaurant Reel", aspect: "9:16", type: "image" },
+        { url: "assets/shorts/short_07.webp", title: "SUMI GRILL — Charcoal Craft", tag: "Restaurant Reel", aspect: "9:16", type: "image" },
+        { url: "assets/shorts/short_08.webp", title: "SUMI GRILL — Omakase Night", tag: "Restaurant Reel", aspect: "9:16", type: "image" },
         "https://drive.google.com/file/d/1hvPs_kwEv993fikgC8mY_bZQ53Hch6HX/view?usp=sharing",
         "https://drive.google.com/file/d/1mFcs9ZVIWbDKvpBvInzVBIFjP3aL_FJc/view",
         "https://drive.google.com/file/d/131Ns-nw0yL0k8t_7MB0cqSvGSf79duiG/view?usp=sharing",
@@ -226,22 +236,30 @@ window.PORTFOLIO_CONFIG = {
       defaultAspect: "1:1",
       defaultType: "image",
       items: [
-        // Series 01 — LUMÈA Botanicals (Skincare Concept Series)
+        // Row 1 — Real Thai Live-Commerce Photoshop Works
+        { url: "assets/work/live_01.jpg", title: "LIVE FRAME — Studio Broadcast 01", tag: "Live Commerce", aspect: "1:1" },
+        { url: "assets/work/live_02.jpg", title: "LIVE FRAME — Studio Broadcast 02", tag: "Live Commerce", aspect: "1:1" },
+        { url: "assets/work/live_03.jpg", title: "LIVE FRAME — Studio Broadcast 03", tag: "Live Commerce", aspect: "1:1" },
+        // Row 2 — LUMÈA Botanicals (Skincare Concept Series)
         { url: "assets/series/lumea_01.jpg", title: "LUMÈA — Pure Serum", tag: "Skincare Series", aspect: "1:1" },
         { url: "assets/series/lumea_02.jpg", title: "LUMÈA — Deep Glow", tag: "Skincare Series", aspect: "1:1" },
         { url: "assets/series/lumea_03.jpg", title: "LUMÈA — The 3-Step Ritual", tag: "Skincare Series", aspect: "1:1" },
-        // Series 02 — AURA Aesthetic Clinic (Medical Luxury Series)
-        { url: "assets/series/aura_01.jpg", title: "AURA CLINIC — Glass Skin", tag: "Clinic Series", aspect: "1:1" },
-        { url: "assets/series/aura_02.jpg", title: "AURA CLINIC — Skin Renewal", tag: "Clinic Series", aspect: "1:1" },
-        { url: "assets/series/aura_03.jpg", title: "AURA CLINIC — Skin Booster", tag: "Clinic Series", aspect: "1:1" },
-        // Series 03 — KURO Roastery (Specialty Coffee Series)
+        // Row 3 — KURO Roastery (Specialty Coffee Series)
         { url: "assets/series/kuro_01.jpg", title: "KURO ROASTERY — Cold Brew", tag: "Food & Beverage", aspect: "1:1" },
         { url: "assets/series/kuro_02.jpg", title: "KURO ROASTERY — Roasted Daily", tag: "Food & Beverage", aspect: "1:1" },
         { url: "assets/series/kuro_03.jpg", title: "KURO ROASTERY — House Blend", tag: "Food & Beverage", aspect: "1:1" },
-        // Series 04 — VOLT Audio (3D E-Commerce Tech Ads Series)
+        // Row 4 — VOLT Audio (3D E-Commerce Tech Ads Series)
         { url: "assets/series/volt_01.jpg", title: "VOLT AUDIO — Pro ANC", tag: "E-Commerce Ads", aspect: "1:1" },
         { url: "assets/series/volt_02.jpg", title: "VOLT AUDIO — Pure Silence", tag: "E-Commerce Ads", aspect: "1:1" },
         { url: "assets/series/volt_03.jpg", title: "VOLT AUDIO — Sound Engineered", tag: "E-Commerce Ads", aspect: "1:1" },
+        // Row 5 — AURA Aesthetic Clinic (Medical Luxury Series)
+        { url: "assets/series/aura_01.jpg", title: "AURA CLINIC — Glass Skin", tag: "Clinic Series", aspect: "1:1" },
+        { url: "assets/series/aura_02.jpg", title: "AURA CLINIC — Skin Renewal", tag: "Clinic Series", aspect: "1:1" },
+        { url: "assets/series/aura_03.jpg", title: "AURA CLINIC — Skin Booster", tag: "Clinic Series", aspect: "1:1" },
+        // Row 6 — Real Thai Client Graphics
+        { url: "assets/work/ads_final.jpg", title: "POETRY PIXEL — Social Ads", tag: "Client Graphic", aspect: "1:1" },
+        { url: "assets/work/corner_iphone.jpg", title: "CORNER — iPhone Installment Table", tag: "Client Graphic", aspect: "1:1" },
+        { url: "assets/work/rachasima.jpg", title: "RACHASIMA — Campaign Key Visual", tag: "Client Graphic", aspect: "1:1" },
         // Existing client graphic design works
         "https://drive.google.com/thumbnail?id=1-syw9UzN8-CDTWC8YtcMUKIlPy7K3oMM&sz=w1200",
         "https://drive.google.com/thumbnail?id=1Cfbuv8hBu6X0q6XOt8MbtQLJe5mdYkH-&sz=w1200",
