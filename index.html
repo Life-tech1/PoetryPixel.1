@@ -13,11 +13,20 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=DM+Sans:wght@400;500&family=IBM+Plex+Sans+Thai:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=DM+Sans:wght@400;500&family=IBM+Plex+Sans+Thai:wght@300;400;500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Directional vertical motion-blur SVG filter (X=0, Y=dynamic scroll velocity) -->
+  <svg class="svg-filters" aria-hidden="true">
+    <defs>
+      <filter id="v-motion-blur" x="-10%" y="-40%" width="120%" height="180%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="vBlurNode" in="SourceGraphic" stdDeviation="0 0" />
+      </filter>
+    </defs>
+  </svg>
+
   <!-- Minimal spring cursor (desktop fine pointer only) -->
   <div class="cursor" id="cursor" aria-hidden="true">
     <span class="cursor-label" id="cursorLabel"></span>
@@ -73,20 +82,28 @@
   <div class="dossier-pop" id="dossierPop" aria-hidden="true"></div>
 
   <main id="top">
-    <!-- HERO / COVER SPREAD -->
+    <!-- HERO / COVER SPREAD (Awwwards Editorial Inline-Visual Lockup) -->
     <section class="hero spread">
-      <span class="reg-mark reg-tl" aria-hidden="true">✳</span>
-      <span class="reg-mark reg-tr" aria-hidden="true">+</span>
-
-      <div class="hero-lockup">
-        <img src="assets/logo.png" alt="Poetry Pixel" class="hero-logo" />
-        <h1 class="hero-title">
-          <span class="hero-title-line">Creative</span>
-          <span class="hero-title-line">Portfolio.</span>
-        </h1>
+      <div class="hero-meta-bar">
+        <span class="hero-meta-item"><span class="reg-inline" aria-hidden="true">✳</span> BKK, TH — <span id="bkkClock">--:--</span></span>
+        <span class="hero-meta-item">PORTFOLIO ’26 <span class="reg-inline" aria-hidden="true">+</span></span>
       </div>
 
-      <p class="hero-caption" data-i18n="hero.caption">รวมงานกราฟิก โมชัน และงานตัดต่อของ Poetry Pixel</p>
+      <h1 class="hero-editorial">
+        <span class="hero-row">
+          <span>Graphic</span>
+          <button type="button" class="hero-inline-frame" id="heroInlineFrame" aria-label="Preview selected works" data-cursor="VIEW">
+            <span class="hero-inline-track" id="heroInlineTrack"></span>
+          </button>
+          <span>Motion</span>
+        </span>
+        <span class="hero-row">
+          <em class="hero-serif">&amp; Film</em>
+          <span>Works.</span>
+        </span>
+      </h1>
+
+      <p class="hero-caption" data-i18n="hero.caption">งานกราฟิก โมชัน และตัดต่อวิดีโอ — คัดสรรผลงานจริงด้านล่าง</p>
 
       <div class="hero-badges" aria-hidden="true">
         <span class="badge">Pr</span>

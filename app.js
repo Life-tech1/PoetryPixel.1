@@ -15,7 +15,7 @@
    * ------------------------------------------------------------------------- */
   const I18N = {
     th: {
-      "hero.caption": "รวมงานกราฟิก โมชัน และงานตัดต่อของ Poetry Pixel",
+      "hero.caption": "งานกราฟิก โมชัน และตัดต่อวิดีโอ — คัดสรรผลงานจริงด้านล่าง",
 
       "sec.01.desc": "ภาพสินค้า แบนเนอร์ และกราฟิกคุมโทนร้านค้า",
       "sec.02.desc": "ภาพนิ่งขยับได้ อินโทร และโมชันประกอบคลิป",
@@ -31,7 +31,7 @@
       "toast.copyLink": "คัดลอกลิงก์แล้ว",
     },
     en: {
-      "hero.caption": "Selected graphic, motion, and video works by Poetry Pixel.",
+      "hero.caption": "Selected graphic, motion, and video works — scroll to explore.",
 
       "sec.01.desc": "Product visuals, banners, and brand graphics.",
       "sec.02.desc": "Motion graphics, intros, and moving visuals.",
@@ -1281,7 +1281,142 @@
   }
 
   /* ---------------------------------------------------------------------------
-   * 11. OBSERVERS & BOOT
+   * 11. HERO INLINE VISUAL WINDOW, BKK CLOCK & VELOCITY VERTICAL MOTION BLUR
+   * ------------------------------------------------------------------------- */
+  function initHeroExtras() {
+    // Live Bangkok studio clock (HH:MM)
+    const clockEl = document.getElementById("bkkClock");
+    if (clockEl) {
+      const updateClock = () => {
+        try {
+          clockEl.textContent = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Bangkok",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+          }).format(new Date());
+        } catch {
+          clockEl.textContent = "12:00";
+        }
+      };
+      updateClock();
+      setInterval(updateClock, 30000);
+    }
+
+    // Inline cycling artwork window inside Hero headline (cycles Graphic + Motion stills)
+    const track = document.getElementById("heroInlineTrack");
+    const frameBtn = document.getElementById("heroInlineFrame");
+    if (!track || !frameBtn) return;
+
+    const gfx = catItems(["graphics"]).slice(0, 5);
+    const mot = catItems(["motion"]).filter((it) => it.platform === "youtube").slice(0, 2);
+    const slidesData = [...gfx, ...mot].filter((it) => it.thumb);
+    if (!slidesData.length) return;
+
+    const imgs = slidesData.map((item, idx) => {
+      const img = document.createElement("img");
+      img.className = "hero-inline-slide" + (idx === 0 ? " is-active" : "");
+      img.src = item.thumb;
+      img.alt = item.title || "Selected work";
+      img.decoding = "async";
+      track.appendChild(img);
+      return img;
+    });
+
+    let cur = 0;
+    const step = () => {
+      const prev = cur;
+      cur = (cur + 1) % imgs.length;
+      imgs.forEach((im, i) => {
+        im.classList.toggle("is-active", i === cur);
+        im.classList.toggle("is-prev", i === prev);
+      });
+    };
+
+    attachAutoCycle(frameBtn, step, 2600);
+    frameBtn.addEventListener("click", () => {
+      const sec01 = document.getElementById("s01");
+      if (sec01) sec01.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
+  function initScrollMotionBlur() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const blurNode = document.getElementById("vBlurNode");
+    if (!blurNode) return;
+
+    // Mark only major visual blocks as motion-blur targets and track which are on-screen
+    const targets = document.querySelectorAll(".kinetic, .intro, .flush-row, .contact-pair");
+    targets.forEach((elNode) => elNode.classList.add("mb-target"));
+
+    const viewIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          en.target.classList.toggle("is-inview", en.isIntersecting);
+        });
+      },
+      { rootMargin: "120px 0px 120px 0px", threshold: 0 }
+    );
+    targets.forEach((elNode) => viewIO.observe(elNode));
+
+    let lastY = window.scrollY;
+    let currentBlur = 0;
+    let currentSkew = 0;
+    let rafId = null;
+    let active = false;
+
+    const LERP = 0.16;
+    const BLUR_MULT = 0.16;
+    const MAX_BLUR = 9;
+
+    const loop = () => {
+      const y = window.scrollY;
+      const delta = y - lastY;
+      lastY = y;
+
+      const targetBlur = Math.min(Math.abs(delta) * BLUR_MULT, MAX_BLUR);
+      const targetSkew = Math.max(-1.6, Math.min(1.6, delta * 0.025));
+
+      currentBlur += (targetBlur - currentBlur) * LERP;
+      currentSkew += (targetSkew - currentSkew) * LERP;
+
+      if (currentBlur > 0.08 || Math.abs(delta) > 0.5) {
+        if (!active) {
+          active = true;
+          document.body.classList.add("is-scrolling-blur");
+        }
+        blurNode.setAttribute("stdDeviation", `0 ${currentBlur.toFixed(2)}`);
+        document.querySelectorAll(".mb-target.is-inview").forEach((n) => {
+          n.style.transform = `skewY(${currentSkew.toFixed(2)}deg)`;
+        });
+        rafId = requestAnimationFrame(loop);
+      } else {
+        // Settle cleanly back to 100% razor-sharp rest state & stop RAF completely
+        currentBlur = 0;
+        currentSkew = 0;
+        blurNode.setAttribute("stdDeviation", "0 0");
+        document.querySelectorAll(".mb-target").forEach((n) => {
+          if (n.style.transform) n.style.transform = "";
+        });
+        if (active) {
+          active = false;
+          document.body.classList.remove("is-scrolling-blur");
+        }
+        rafId = null;
+      }
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!rafId) rafId = requestAnimationFrame(loop);
+      },
+      { passive: true }
+    );
+  }
+
+  /* ---------------------------------------------------------------------------
+   * 12. OBSERVERS & BOOT
    * ------------------------------------------------------------------------- */
   function observeKinetic() {
     const io = new IntersectionObserver(
@@ -1315,9 +1450,11 @@
 
   renderSections();
   buildDossier();
+  initHeroExtras();
   observeKinetic();
   observeReveal();
   observeDossier();
+  initScrollMotionBlur();
   applyLanguage("th");
   initCursor();
   onScroll();
