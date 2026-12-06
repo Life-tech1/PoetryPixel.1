@@ -247,35 +247,14 @@ window.PORTFOLIO_CONFIG = {
       defaultAspect: "1:1",
       defaultType: "image",
       items: [
-        // (01a) Original 7 cohesive Graphic Design artworks (ads & banners)
-        { url: "https://drive.google.com/thumbnail?id=1-syw9UzN8-CDTWC8YtcMUKIlPy7K3oMM&sz=w1200", title: "รับออกแบบกราฟิก — Design Banner", tag: "Graphic Ads", subcat: "ads", aspect: "1:1", type: "image" },
-        { url: "https://drive.google.com/thumbnail?id=1Cfbuv8hBu6X0q6XOt8MbtQLJe5mdYkH-&sz=w1200", title: "กราฟิกคุมโทน & คอนเทนต์", tag: "Brand Visual", subcat: "ads", aspect: "1:1", type: "image" },
-        { url: "https://drive.google.com/thumbnail?id=1dDnTB8WPwaPsBfKmZEco3G8WR5NDas8H&sz=w1200", title: "คุมโทนร้านอาหาร", tag: "Food Grid", subcat: "ads", aspect: "1:1", type: "image" },
-        { url: "https://drive.google.com/thumbnail?id=1JM1JPhJ6sqJ9NzE-QNWV0wdKPkoJozWX&sz=w1200", title: "ภาพคอนเทนต์โซเชียล", tag: "Social Ads", subcat: "ads", aspect: "1:1", type: "image" },
-        { url: "https://drive.google.com/thumbnail?id=1ti_ZP2bNVDdTUQunnEO8uHa34QThvEjU&sz=w1200", title: "ภาพโฆษณาสินค้า #01", tag: "Product Ads", subcat: "ads", aspect: "1:1", type: "image" },
-        { url: "https://drive.google.com/thumbnail?id=10FryoDiNq2O7YstOaPsO_Tz8v-6FTjMi&sz=w1200", title: "ภาพโฆษณาสินค้า #02", tag: "Product Ads", subcat: "ads", aspect: "1:1", type: "image" },
-        { url: "https://drive.google.com/thumbnail?id=1VRMvFj5P8mVtqAhuemwd09u-RSENQHPL&sz=w1200", title: "ออกแบบใบปลิว & โปสเตอร์", tag: "Flyer Design", subcat: "ads", aspect: "1:1", type: "image" },
-
-        // (01b) ออกแบบเมนูอาหาร — Authentic Thai Restaurant & QSR Promotional Menus
-        { url: "assets/thai-graphics/menu_01.jpg", title: "สุกี้มังกรทอง — อิ่มจุใจ! ชุดสุกี้ซีฟู้ด 499.-", tag: "Heritage Suki Promo", subcat: "menu", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/menu_02.jpg", title: "ชาบูตี๋ใหญ่ — บุฟเฟต์สุกี้-ชาบู 219.- อิ่มไม่อั้น", tag: "Mass Value Buffet", subcat: "menu", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/menu_03.jpg", title: "โกเด้ง ไก่กรอบหาดใหญ่ — กรอบสะใจ! ชุดอิ่มฟินยกแก๊ง 159.-", tag: "QSR Key Visual", subcat: "menu", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/menu_04.jpg", title: "แซ่บนัว เฟรช — สดใหม่ทุกวัน! เซ็ตคู่แซ่บสุขภาพ 99.-", tag: "Modern Fresh Deal", subcat: "menu", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/menu_05.jpg", title: "ครัวบ้านดิน — อาหารแนะนำ Recommended Thai Signature", tag: "Botanical Menu", subcat: "menu", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/menu_06.jpg", title: "เส้นทอง โภชนา — เมนูเด็ดประจำร้าน ก๋วยเตี๋ยว & อีสาน", tag: "Chalkboard Menu", subcat: "menu", aspect: "4:5", type: "image" },
-
-        // (01c) ป้ายไวนิลหน้าร้าน — In-Situ Storefront Vinyl Banners
-        { url: "assets/thai-graphics/vinyl_01.jpg", title: "เส้นสุข — ป้ายไวนิลร้านก๋วยเตี๋ยวเรืออยุธยา", tag: "Storefront Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
-        { url: "assets/thai-graphics/vinyl_02.jpg", title: "ชานัวร์ CHA NOIR — ป้ายไวนิลแขวนร้านชานมไข่มุก", tag: "Hanging Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
-        { url: "assets/thai-graphics/vinyl_03.jpg", title: "ทะเลเผา บางแสน — ป้ายไวนิลร้านซีฟู้ดกลางคืน", tag: "Night Stall Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
-        { url: "assets/thai-graphics/vinyl_04.jpg", title: "สดใส มินิมาร์ท — ป้ายไวนิลกันสาดร้านค้า", tag: "Shopfront Fascia", subcat: "vinyl", aspect: "1:1", type: "image" },
-        { url: "assets/thai-graphics/vinyl_05.jpg", title: "โกเด้ง ไก่กรอบ — ป้ายไวนิลไก่ทอดหาดใหญ่", tag: "Street Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
-        { url: "assets/thai-graphics/vinyl_06.jpg", title: "SPIN DAY 24 ชม. — ป้ายร้านสะดวกซัก 24 ชั่วโมง", tag: "Business Signage", subcat: "vinyl", aspect: "1:1", type: "image" },
-
-        // (01d) สื่อสิ่งพิมพ์ — Standee, Table Tent & Promotional Flyer
-        { url: "assets/thai-graphics/print_01.jpg", title: "ชาบูตี๋ใหญ่ 219.- — ป้ายสแตนดี้หน้าร้าน (X-Stand)", tag: "Roll-Up Standee", subcat: "print", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/print_02.jpg", title: "ชานัวร์ — ป้ายอะคริลิคตั้งโต๊ะคาเฟ่ Signature Drinks", tag: "Table Tent", subcat: "print", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/print_03.jpg", title: "ครัวบ้านดิน — ใบปลิวโปรโมชันเปิดสาขาใหม่ (-20%)", tag: "A5 Print Flyer", subcat: "print", aspect: "4:5", type: "image" },
+        // Original 7 cohesive Graphic Design artworks (restored cleanly as (01) Priority)
+        "https://drive.google.com/thumbnail?id=1-syw9UzN8-CDTWC8YtcMUKIlPy7K3oMM&sz=w1200",
+        "https://drive.google.com/thumbnail?id=1Cfbuv8hBu6X0q6XOt8MbtQLJe5mdYkH-&sz=w1200",
+        "https://drive.google.com/thumbnail?id=1dDnTB8WPwaPsBfKmZEco3G8WR5NDas8H&sz=w1200",
+        "https://drive.google.com/thumbnail?id=1JM1JPhJ6sqJ9NzE-QNWV0wdKPkoJozWX&sz=w1200",
+        "https://drive.google.com/thumbnail?id=1ti_ZP2bNVDdTUQunnEO8uHa34QThvEjU&sz=w1200",
+        "https://drive.google.com/thumbnail?id=10FryoDiNq2O7YstOaPsO_Tz8v-6FTjMi&sz=w1200",
+        "https://drive.google.com/thumbnail?id=1VRMvFj5P8mVtqAhuemwd09u-RSENQHPL&sz=w1200",
       ],
     },
     {
