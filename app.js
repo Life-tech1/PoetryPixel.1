@@ -264,13 +264,14 @@
     });
   }
 
-  function mountImageTile(container, item, indexLabel) {
+  function mountImageTile(container, item, indexLabel, autoplay = false) {
     const img = document.createElement("img");
     img.className = "tile-img";
     img.alt = item.title || "";
     img.loading = "lazy";
     img.decoding = "async";
-    if (item.thumb) img.src = item.thumb;
+    const initialSrc = autoplay && item.isAnimated ? item.url : item.thumb;
+    if (initialSrc) img.src = initialSrc;
     container.appendChild(img);
     wireImgFallback(img, item, indexLabel, container);
   }
@@ -338,9 +339,10 @@
     if (item.platform === "tiktok") {
       t.appendChild(paperTileEl(item, index, "OPEN ↗"));
     } else {
+      const autoplayMotion = item.isAnimated && item.category === "motion";
       t.appendChild(veilEl(item));
-      mountImageTile(t, item, index);
-      bindHoverToPlay(t, item);
+      mountImageTile(t, item, index, autoplayMotion);
+      if (!autoplayMotion) bindHoverToPlay(t, item);
     }
     t.addEventListener("click", () => openFromTile(item));
     return t;
