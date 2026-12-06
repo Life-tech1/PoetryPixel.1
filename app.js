@@ -1342,77 +1342,95 @@
 
   function initScrollMotionBlur() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const blurNode = document.getElementById("vBlurNode");
-    if (!blurNode) return;
 
-    // Mark only major visual blocks as motion-blur targets and track which are on-screen
-    const targets = document.querySelectorAll(".kinetic, .intro, .flush-row, .contact-pair");
-    targets.forEach((elNode) => elNode.classList.add("mb-target"));
+    // Continuous Cinema Rack-Focus: blocks softly unblur as they enter from bottom,
+    // stay 100% razor-sharp in the middle sweet spot, and gently soften as they exit top.
+    const blocks = Array.from(
+      document.querySelectorAll(".kinetic, .intro, .flush-row, .group-label, .contact-pair")
+    );
+    blocks.forEach((b) => b.classList.add("focus-block"));
 
-    const viewIO = new IntersectionObserver(
+    const visibleSet = new Set();
+    const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((en) => {
-          en.target.classList.toggle("is-inview", en.isIntersecting);
+          if (en.isIntersecting) visibleSet.add(en.target);
+          else {
+            visibleSet.delete(en.target);
+            // Reset off-screen blocks cleanly so returning to them reveals smoothly
+            en.target.style.filter = "";
+            en.target.style.opacity = "";
+            en.target.style.transform = "";
+          }
         });
+        scheduleUpdate();
       },
-      { rootMargin: "120px 0px 120px 0px", threshold: 0 }
+      { rootMargin: "160px 0px 160px 0px", threshold: 0 }
     );
-    targets.forEach((elNode) => viewIO.observe(elNode));
+    blocks.forEach((b) => io.observe(b));
 
-    let lastY = window.scrollY;
-    let currentBlur = 0;
-    let currentSkew = 0;
     let rafId = null;
-    let active = false;
 
-    const LERP = 0.16;
-    const BLUR_MULT = 0.16;
-    const MAX_BLUR = 9;
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
 
-    const loop = () => {
-      const y = window.scrollY;
-      const delta = y - lastY;
-      lastY = y;
+    function updateFocus() {
+      rafId = null;
+      const vh = window.innerHeight || 900;
+      const enterStart = vh * 1.04; // just entering bottom
+      const enterEnd = vh * 0.68;   // fully sharp once 32% up from bottom
+      const exitStart = vh * 0.14;  // starts gently softening near top edge
+      const exitEnd = -vh * 0.12;   // soft fade as leaving top
 
-      const targetBlur = Math.min(Math.abs(delta) * BLUR_MULT, MAX_BLUR);
-      const targetSkew = Math.max(-1.6, Math.min(1.6, delta * 0.025));
+      visibleSet.forEach((elNode) => {
+        const rect = elNode.getBoundingClientRect();
+        // Use element's upper focal band for tall blocks (intro spreads) and center for rows/dividers
+        const anchorY = rect.height > vh * 0.45 ? rect.top + Math.min(rect.height * 0.35, 220) : rect.top + rect.height * 0.5;
+        const exitAnchorY = rect.bottom;
 
-      currentBlur += (targetBlur - currentBlur) * LERP;
-      currentSkew += (targetSkew - currentSkew) * LERP;
+        let blur = 0;
+        let opacity = 1;
+        let shiftY = 0;
+        let scale = 1;
 
-      if (currentBlur > 0.08 || Math.abs(delta) > 0.5) {
-        if (!active) {
-          active = true;
-          document.body.classList.add("is-scrolling-blur");
+        if (anchorY > enterEnd) {
+          // Entering from bottom -> rack-focus from dreamy blur into sharp focus
+          const raw = Math.min(1, Math.max(0, (anchorY - enterEnd) / (enterStart - enterEnd)));
+          const p = raw * raw; // smooth progressive unblur
+          blur = p * 12;
+          opacity = 1 - p * 0.72;
+          shiftY = p * 26;
+          scale = 1 - p * 0.025;
+        } else if (exitAnchorY < exitStart) {
+          // Exiting off top edge -> subtle cinema depth-of-field recede
+          const raw = Math.min(1, Math.max(0, (exitStart - exitAnchorY) / (exitStart - exitEnd)));
+          const p = easeOutCubic(raw);
+          blur = p * 7;
+          opacity = 1 - p * 0.55;
+          shiftY = -p * 12;
+          scale = 1 - p * 0.015;
         }
-        blurNode.setAttribute("stdDeviation", `0 ${currentBlur.toFixed(2)}`);
-        document.querySelectorAll(".mb-target.is-inview").forEach((n) => {
-          n.style.transform = `skewY(${currentSkew.toFixed(2)}deg)`;
-        });
-        rafId = requestAnimationFrame(loop);
-      } else {
-        // Settle cleanly back to 100% razor-sharp rest state & stop RAF completely
-        currentBlur = 0;
-        currentSkew = 0;
-        blurNode.setAttribute("stdDeviation", "0 0");
-        document.querySelectorAll(".mb-target").forEach((n) => {
-          if (n.style.transform) n.style.transform = "";
-        });
-        if (active) {
-          active = false;
-          document.body.classList.remove("is-scrolling-blur");
-        }
-        rafId = null;
-      }
-    };
 
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!rafId) rafId = requestAnimationFrame(loop);
-      },
-      { passive: true }
-    );
+        if (blur < 0.12 && opacity > 0.99) {
+          if (elNode.style.filter) elNode.style.filter = "";
+          if (elNode.style.opacity) elNode.style.opacity = "";
+          if (elNode.style.transform) elNode.style.transform = "";
+        } else {
+          elNode.style.filter = `blur(${blur.toFixed(2)}px)`;
+          elNode.style.opacity = opacity.toFixed(3);
+          elNode.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+        }
+      });
+    }
+
+    function scheduleUpdate() {
+      if (!rafId) rafId = requestAnimationFrame(updateFocus);
+    }
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    scheduleUpdate();
   }
 
   /* ---------------------------------------------------------------------------

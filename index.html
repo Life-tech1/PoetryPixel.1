@@ -18,15 +18,6 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Directional vertical motion-blur SVG filter (X=0, Y=dynamic scroll velocity) -->
-  <svg class="svg-filters" aria-hidden="true">
-    <defs>
-      <filter id="v-motion-blur" x="-10%" y="-40%" width="120%" height="180%" color-interpolation-filters="sRGB">
-        <feGaussianBlur id="vBlurNode" in="SourceGraphic" stdDeviation="0 0" />
-      </filter>
-    </defs>
-  </svg>
-
   <!-- Minimal spring cursor (desktop fine pointer only) -->
   <div class="cursor" id="cursor" aria-hidden="true">
     <span class="cursor-label" id="cursorLabel"></span>
