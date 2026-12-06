@@ -20,7 +20,15 @@
       "sec.01.desc": "ภาพสินค้า แบนเนอร์ และกราฟิกคุมโทนร้านค้า",
       "sec.02.desc": "ภาพนิ่งขยับได้ อินโทร และโมชันประกอบคลิป",
       "sec.03.desc": "ตัดต่อคลิปแนวตั้งสำหรับ Reels, TikTok และ Shorts",
+      "sec.02.archiveLabel": "(02b) คลังงาน Motion ลูกค้า",
       "sec.03.tiktokLabel": "(03b) คลัง TikTok",
+      "sec.03.archiveLabel": "(03b) คลังงาน Short Content & TikTok ลูกค้า",
+      "sec.04.archiveLabel": "(04b) คลังงานคลินิกเพิ่มเติม",
+      "archive.all": "ทั้งหมด",
+      "archive.reels": "คลิปสั้นลูกค้า",
+      "archive.tiktok": "TikTok",
+      "archive.showMore": "+ ดูคลังผลงานทั้งหมด",
+      "archive.showLess": "− ย่อรายการ",
       "sec.04.desc": "คลิปคลินิก รีวิวเคส และคอนเทนต์ความรู้สุขภาพ",
       "sec.05.desc": "ตัดต่อโฆษณา มิวสิกวิดีโอ และสารคดี",
       "sec.05.fAll": "ทั้งหมด",
@@ -36,7 +44,15 @@
       "sec.01.desc": "Product visuals, banners, and brand graphics.",
       "sec.02.desc": "Motion graphics, intros, and moving visuals.",
       "sec.03.desc": "Vertical edits for Reels, TikTok, and Shorts.",
+      "sec.02.archiveLabel": "(02b) Client Motion Archive",
       "sec.03.tiktokLabel": "(03b) TikTok Archive",
+      "sec.03.archiveLabel": "(03b) Client Production & TikTok Archive",
+      "sec.04.archiveLabel": "(04b) Clinic Reel Archive",
+      "archive.all": "All",
+      "archive.reels": "Client Reels",
+      "archive.tiktok": "TikTok",
+      "archive.showMore": "+ Expand archive",
+      "archive.showLess": "− Collapse archive",
       "sec.04.desc": "Clinic edits, case reviews, and health content.",
       "sec.05.desc": "Brand commercials, music videos, and documentaries.",
       "sec.05.fAll": "All",
@@ -104,14 +120,16 @@
     let platformLabel = "Project";
     let mediaType = obj.type || cat.defaultType || "video";
     let aspect = obj.aspect || cat.defaultAspect || "16:9";
-    let thumb = obj.thumb || "";
+    let poster = obj.poster || "";
+    let isAnimated = Boolean(poster && /\.webp(\?.*)?$/i.test(url));
+    let thumb = poster || obj.thumb || "";
     let embedUrl = "";
 
     if (/\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(url) || /drive\.google\.com\/thumbnail/.test(url) || /lh3\.googleusercontent/.test(url)) {
       mediaType = "image";
       platform = "image";
-      platformLabel = "Graphic";
-      thumb = url;
+      platformLabel = isAnimated ? "Motion" : "Graphic";
+      thumb = poster || url;
       if (!obj.aspect) aspect = "1:1";
     } else if (/youtu\.be|youtube\.com/.test(url)) {
       const id = extractYouTubeId(url);
@@ -146,6 +164,10 @@
       mediaType,
       aspect,
       thumb,
+      poster,
+      isAnimated,
+      archive: Boolean(obj.archive),
+      curated: Boolean(obj.curated),
       embedUrl,
     };
   }
@@ -263,9 +285,52 @@
     mountImageTile(container, item, indexLabel);
   }
 
+  function syncFrontAnimation(cards, deck, activeIdx) {
+    cards.forEach((c, i) => {
+      const item = deck[i];
+      if (!item || !item.isAnimated) return;
+      const img = c.querySelector(".tile-img");
+      if (!img) return;
+      const targetSrc = i === activeIdx ? item.url : item.poster;
+      if (targetSrc && img.getAttribute("src") !== targetSrc) {
+        img.src = targetSrc;
+      }
+      c.classList.toggle("is-playing", i === activeIdx);
+    });
+  }
+
+  function bindHoverToPlay(targetEl, item) {
+    if (!item || !item.isAnimated) return;
+    targetEl.classList.add("is-motion-tile");
+    const pill = el("span", "motion-pill");
+    const dot = el("span", "motion-dot");
+    const pillLabel = el("span", "motion-pill-text", item.aspect === "9:16" ? "REEL" : "MOTION");
+    pill.append(dot, pillLabel);
+    targetEl.appendChild(pill);
+
+    const startPlay = () => {
+      const img = targetEl.querySelector(".tile-img");
+      if (img && img.getAttribute("src") !== item.url) img.src = item.url;
+      targetEl.classList.add("is-playing");
+      pillLabel.textContent = "PLAYING";
+    };
+    const stopPlay = () => {
+      const img = targetEl.querySelector(".tile-img");
+      if (img && item.poster && img.getAttribute("src") !== item.poster) img.src = item.poster;
+      targetEl.classList.remove("is-playing");
+      pillLabel.textContent = item.aspect === "9:16" ? "REEL" : "MOTION";
+    };
+
+    targetEl.addEventListener("pointerenter", startPlay);
+    targetEl.addEventListener("focus", startPlay);
+    targetEl.addEventListener("pointerleave", stopPlay);
+    targetEl.addEventListener("blur", stopPlay);
+  }
+
   function tile(item, index, opts = {}) {
     const t = el("button", "media-tile");
     t.type = "button";
+    if (item.curated) t.classList.add("is-curated");
     if (opts.aspectOverride) t.style.aspectRatio = opts.aspectOverride;
     else if (opts.aspect !== false) t.style.aspectRatio = (item.aspect || "16:9").replace(":", " / ");
     t.setAttribute("aria-label", item.title || "Project");
@@ -275,6 +340,7 @@
     } else {
       t.appendChild(veilEl(item));
       mountImageTile(t, item, index);
+      bindHoverToPlay(t, item);
     }
     t.addEventListener("click", () => openFromTile(item));
     return t;
@@ -480,6 +546,7 @@
           requestAnimationFrame(() => c.classList.remove("no-anim"));
         }
       });
+      syncFrontAnimation(cards, deck, front);
       onFrontChange && onFrontChange(front);
     }
 
@@ -659,6 +726,7 @@
         c.dataset.slot = next;
         if (teleport) requestAnimationFrame(() => c.classList.remove("no-anim"));
       });
+      syncFrontAnimation(cards, deck, center);
       onFrontChange && onFrontChange(center);
     }
 
@@ -803,26 +871,27 @@
     } else {
       let deck;
       if (section.widget === "stack") {
-        // Feature the 6 sharpest animated Short Content reels in the interactive swipe-up stack
+        // Feature the 6 sharpest 9:16 reels (only active front card animates, rest stay crisp static posters)
         deck = [
-          lists.main[5], // SUMI GRILL Wagyu
-          lists.main[0], // LUMÈA Serum
-          lists.main[2], // AURA Clinic
-          lists.main[3], // VOLT Tech
-          lists.main[1], // KURO Coffee
-          lists.main[4], // Studio Showreel
+          lists.main[5], // SUMI GRILL Crafted
+          lists.main[0], // Authentic Flavors
+          lists.main[3], // Glow Protocol
+          lists.main[2], // MONO Timeline
+          lists.main[1], // Weekend Vibe
+          lists.main[4], // Mega Flash 12.12
         ].filter(Boolean);
       } else if (section.widget === "peek") {
-        // Mix real Thai Photoshop works + flagship series posters in the 8-card Graphic Design carousel
+        // Original 7 cohesive Graphic Design artworks
+        deck = lists.main.slice(0, 7);
+      } else if (section.widget === "motion") {
+        // Top 6 diverse flagship Motion Graphics (only center card animates)
         deck = [
-          lists.main[0],  // LIVE 01
-          lists.main[3],  // LUMÈA 01
-          lists.main[15], // Ads Final
-          lists.main[6],  // KURO 01
-          lists.main[9],  // VOLT 01
-          lists.main[1],  // LIVE 02
-          lists.main[12], // AURA 01
-          lists.main[18], // Original Graphic #01
+          lists.main[0],  // LUMÈA Botanical
+          lists.main[6],  // Brand Opener
+          lists.main[7],  // Product Spec HUD
+          lists.main[8],  // UI Micro-Motion
+          lists.main[4],  // Swiss Kinetic Type
+          lists.main[10], // Clinical Glass
         ].filter(Boolean);
       } else {
         deck = lists.main.slice(0, Math.min(6, lists.main.length));
@@ -863,27 +932,144 @@
     }
   }
 
+  const archiveToggles = [];
+
+  function refreshArchiveToggle(btn) {
+    const expanded = btn.dataset.expanded === "1";
+    const remaining = btn.dataset.remaining || "";
+    const moreText = I18N[currentLang]["archive.showMore"] || "+ Expand";
+    const lessText = I18N[currentLang]["archive.showLess"] || "− Collapse";
+    btn.textContent = expanded ? lessText : `${moreText} (+${remaining})`;
+  }
+
+  function buildArchiveIndex(items, opts = {}) {
+    const wrap = el("div", "archive-wrap");
+    if (!items.length) return wrap;
+
+    const head = el("div", "archive-head");
+    const label = el("div", "group-label");
+    label.dataset.i18n = opts.labelKey;
+    head.appendChild(label);
+
+    let activeTab = "all";
+    let expanded = false;
+    const initialVisible = opts.initialVisible || 6;
+
+    const listEl = el("div", "archive-list");
+    let toggleBtn = null;
+
+    function filteredItems() {
+      if (!opts.tabs || activeTab === "all") return items;
+      if (activeTab === "tiktok") return items.filter((it) => it.platform === "tiktok");
+      return items.filter((it) => it.platform !== "tiktok");
+    }
+
+    function renderRows() {
+      listEl.innerHTML = "";
+      const visibleList = filteredItems();
+      const lightboxGroup = withList(visibleList.filter((it) => it.platform !== "tiktok"));
+
+      visibleList.forEach((item, idx) => {
+        const btn = el("button", "archive-row");
+        btn.type = "button";
+        btn.dataset.cursor = cursorFor(item);
+        if (!expanded && idx >= initialVisible) btn.classList.add("is-hidden");
+
+        btn.appendChild(el("span", "archive-idx", String(idx + 1).padStart(2, "0")));
+        btn.appendChild(el("span", "archive-title", item.title || "Project"));
+        btn.appendChild(el("span", "archive-tag", item.tag || ""));
+        btn.appendChild(el("span", "archive-meta", `${item.platformLabel} · ${item.aspect}`));
+        btn.appendChild(el("span", "archive-cta", item.platform === "tiktok" ? "OPEN ↗" : "PLAY ↗"));
+
+        btn.addEventListener("click", () => {
+          if (item.platform !== "tiktok") item._list = lightboxGroup;
+          openFromTile(item);
+        });
+        listEl.appendChild(btn);
+      });
+
+      if (toggleBtn) {
+        const extra = visibleList.length - initialVisible;
+        if (extra > 0) {
+          toggleBtn.style.display = "inline-block";
+          toggleBtn.dataset.remaining = String(extra);
+          toggleBtn.dataset.expanded = expanded ? "1" : "0";
+          refreshArchiveToggle(toggleBtn);
+        } else {
+          toggleBtn.style.display = "none";
+        }
+      }
+    }
+
+    if (opts.tabs) {
+      const tabsEl = el("div", "archive-tabs");
+      const tabDefs = [
+        { key: "all", i18n: "archive.all" },
+        { key: "reels", i18n: "archive.reels" },
+        { key: "tiktok", i18n: "archive.tiktok" },
+      ];
+      const tabBtns = [];
+      tabDefs.forEach((td, ti) => {
+        const tb = el("button", "archive-tab" + (ti === 0 ? " is-active" : ""));
+        tb.type = "button";
+        tb.dataset.i18n = td.i18n;
+        tb.addEventListener("click", () => {
+          activeTab = td.key;
+          expanded = false;
+          tabBtns.forEach((x) => x.classList.toggle("is-active", x === tb));
+          renderRows();
+        });
+        tabBtns.push(tb);
+        tabsEl.appendChild(tb);
+      });
+      head.appendChild(tabsEl);
+    }
+
+    wrap.appendChild(head);
+    wrap.appendChild(listEl);
+
+    toggleBtn = el("button", "archive-toggle");
+    toggleBtn.type = "button";
+    toggleBtn.addEventListener("click", () => {
+      expanded = !expanded;
+      renderRows();
+    });
+    archiveToggles.push(toggleBtn);
+    wrap.appendChild(toggleBtn);
+
+    renderRows();
+    return wrap;
+  }
+
   function buildGalleryShort(section, lists) {
     const g = el("div", "gallery gallery-band");
-    const main = lists.main;
-    const tiktok = lists.tiktok;
+    const visual = lists.main.filter((it) => !it.archive);
+    const archived = lists.main.filter((it) => it.archive);
+    withList(visual);
 
-    // 28 items -> 5 (New Shorts) + 3 (Sumi Grill) + 5 + 5 + 5 + 5 = 28 (zero orphans)
-    appendRhythmicRows(g, main, [5, 3, 5, 5, 5, 5]);
+    // 13 curated items -> 5 (Behance) + 3 (Sumi Grill) + 5 (Curated Client) = 13
+    appendRhythmicRows(g, visual, [5, 3, 5]);
 
-    const label = el("div", "group-label");
-    label.dataset.i18n = "sec.03.tiktokLabel";
-    g.appendChild(label);
-    // 12 TikTok items -> 6 + 6 = 12 (all visible!)
-    appendRhythmicRows(g, tiktok, [6, 6]);
+    const archivePool = [...archived, ...lists.tiktok];
+    if (archivePool.length) {
+      g.appendChild(buildArchiveIndex(archivePool, { labelKey: "sec.03.archiveLabel", tabs: true, initialVisible: 6 }));
+    }
 
     return g;
   }
 
   function buildGalleryClinic(section, lists) {
     const g = el("div", "gallery gallery-band");
-    // 15 items -> 5 + 3 + 4 + 3 = 15 (zero orphans, all visible!)
-    appendRhythmicRows(g, lists.main, [5, 3, 4, 3]);
+    const visual = lists.main.filter((it) => !it.archive);
+    const archived = lists.main.filter((it) => it.archive);
+    withList(visual);
+
+    // 8 cleanest uniform 9:16 portrait clinic reels -> 5 + 3
+    appendRhythmicRows(g, visual, [5, 3]);
+
+    if (archived.length) {
+      g.appendChild(buildArchiveIndex(archived, { labelKey: "sec.04.archiveLabel", initialVisible: 7 }));
+    }
     return g;
   }
 
@@ -914,17 +1100,23 @@
 
   function buildGalleryMotion(section, lists) {
     const g = el("div", "gallery gallery-band");
-    const main = lists.main;
-    // 6 live motion loops in 2 crisp 3-up rows, followed by existing motion videos in 4-up + 3-up
-    appendRhythmicRows(g, main, [3, 3, 4, 3], { aspectOverride: "16 / 9" });
+    const visual = lists.main.filter((it) => !it.archive);
+    const archived = lists.main.filter((it) => it.archive);
+    withList(visual);
+
+    // 12 flagship motion loops + 3 clean 16:9 studio motion videos -> 5 clean 3-up rows
+    appendRhythmicRows(g, visual, [3, 3, 3, 3, 3], { aspectOverride: "16 / 9" });
+
+    if (archived.length) {
+      g.appendChild(buildArchiveIndex(archived, { labelKey: "sec.02.archiveLabel", initialVisible: 6 }));
+    }
     return g;
   }
 
   function buildGalleryGraphics(section, lists) {
     const g = el("div", "gallery gallery-band");
-    const main = lists.main;
-    // 25 items -> [3, 3, 3, 3, 3, 3, 3, 4] = 25 (zero orphans)
-    appendRhythmicRows(g, main, [3, 3, 3, 3, 3, 3, 3, 4]);
+    // Original 7 cohesive graphic designs -> 3 + 4 (pure, zero extras)
+    appendRhythmicRows(g, lists.main, [3, 4]);
     return g;
   }
 
@@ -1084,6 +1276,7 @@
       if (value != null) elEl.textContent = value;
     });
     showAllButtons.forEach(refreshShowAll);
+    archiveToggles.forEach(refreshArchiveToggle);
   }
 
   langToggle?.addEventListener("click", () => {
@@ -1321,12 +1514,12 @@
     const mot = catItems(["motion"]);
     const sht = catItems(["shortform"]);
     const slidesData = [
-      gfx[0],  // LIVE 01
-      gfx[3],  // LUMÈA 01
-      sht[5],  // SUMI GRILL
-      gfx[15], // Ads Final
-      gfx[9],  // VOLT 01
-      mot[4],  // Swiss Kinetic Type
+      gfx[0], // Original Graphic Design #01
+      mot[0], // LUMÈA Botanical Poster
+      mot[6], // BRAND OPENER Poster
+      sht[5], // SUMI GRILL Poster
+      mot[7], // PRODUCT SPEC HUD Poster
+      mot[4], // Swiss Kinetic Type Poster
     ].filter((it) => it && it.thumb);
     if (!slidesData.length) return;
 
@@ -1363,7 +1556,7 @@
     // Continuous Cinema Rack-Focus: blocks softly unblur as they enter from bottom,
     // stay 100% razor-sharp in the middle sweet spot, and gently soften as they exit top.
     const blocks = Array.from(
-      document.querySelectorAll(".kinetic, .intro, .flush-row, .group-label, .contact-pair")
+      document.querySelectorAll(".kinetic, .intro, .flush-row, .group-label, .archive-wrap, .contact-pair")
     );
     blocks.forEach((b) => b.classList.add("focus-block"));
 
