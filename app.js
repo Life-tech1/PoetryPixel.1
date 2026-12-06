@@ -808,7 +808,17 @@
         const ytShorts = lists.main.filter((it) => it.platform === "shorts" || it.platform === "youtube");
         deck = [firstDrive, ...ytShorts].filter(Boolean).slice(0, 6);
       } else if (section.widget === "peek") {
-        deck = lists.main.slice();
+        // Curate 1 flagship poster from each series + existing highlights for a crisp 8-card carousel
+        deck = [
+          lists.main[0],  // LUMÈA
+          lists.main[3],  // AURA
+          lists.main[6],  // KURO
+          lists.main[9],  // VOLT
+          lists.main[1],  // LUMÈA Deep Glow
+          lists.main[4],  // AURA Skin Renewal
+          lists.main[10], // VOLT Pure Silence
+          lists.main[12], // Original Graphic #01
+        ].filter(Boolean);
       } else {
         deck = lists.main.slice(0, Math.min(6, lists.main.length));
       }
@@ -900,22 +910,16 @@
   function buildGalleryMotion(section, lists) {
     const g = el("div", "gallery gallery-band");
     const main = lists.main;
-    g.appendChild(row(3, main.slice(0, 3).map((it, i) => tile(it, i, { aspectOverride: "16 / 9" }))));
-    if (main.length > 3) {
-      const rest = main.slice(3);
-      g.appendChild(row(Math.min(4, rest.length), rest.map((it, i) => tile(it, i + 3, { aspectOverride: "16 / 9" }))));
-    }
+    // 6 live motion loops in 2 crisp 3-up rows, followed by existing motion videos in 4-up + 3-up
+    appendRhythmicRows(g, main, [3, 3, 4, 3], { aspectOverride: "16 / 9" });
     return g;
   }
 
   function buildGalleryGraphics(section, lists) {
     const g = el("div", "gallery gallery-band");
     const main = lists.main;
-    g.appendChild(row(3, main.slice(0, 3).map((it, i) => tile(it, i))));
-    if (main.length > 3) {
-      const rest = main.slice(3);
-      g.appendChild(row(Math.min(4, rest.length), rest.map((it, i) => tile(it, i + 3))));
-    }
+    // 4 cohesive 3-image brand series rows (3+3+3+3=12) + 7 existing graphics (3+4) = 19 zero-orphan rows!
+    appendRhythmicRows(g, main, [3, 3, 3, 3, 3, 4]);
     return g;
   }
 
@@ -1308,9 +1312,15 @@
     const frameBtn = document.getElementById("heroInlineFrame");
     if (!track || !frameBtn) return;
 
-    const gfx = catItems(["graphics"]).slice(0, 5);
-    const mot = catItems(["motion"]).filter((it) => it.platform === "youtube").slice(0, 2);
-    const slidesData = [...gfx, ...mot].filter((it) => it.thumb);
+    const gfx = catItems(["graphics"]);
+    const mot = catItems(["motion"]);
+    const slidesData = [
+      gfx[0], // LUMÈA
+      gfx[9], // VOLT
+      gfx[3], // AURA
+      gfx[6], // KURO
+      mot[4], // Swiss Kinetic Type
+    ].filter((it) => it && it.thumb);
     if (!slidesData.length) return;
 
     const imgs = slidesData.map((item, idx) => {

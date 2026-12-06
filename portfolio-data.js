@@ -200,6 +200,14 @@ window.PORTFOLIO_CONFIG = {
       descEn: "Motion graphics, visual effects, and bespoke creative productions",
       defaultAspect: "16:9",
       items: [
+        // 6 Behance-style live silent motion loops (auto-playing Animated WebP)
+        { url: "assets/motion/motion_01.webp", title: "LUMÈA — Botanical Light Sweep", tag: "Motion Loop", type: "image", aspect: "16:9" },
+        { url: "assets/motion/motion_02.webp", title: "VOLT PRO — Kinetic Pulse & Flare", tag: "Motion Loop", type: "image", aspect: "16:9" },
+        { url: "assets/motion/motion_03.webp", title: "AURA CLINIC — Optical Wipe", tag: "Motion Loop", type: "image", aspect: "16:9" },
+        { url: "assets/motion/motion_04.webp", title: "KURO ROASTERY — Paper Collage", tag: "Motion Loop", type: "image", aspect: "16:9" },
+        { url: "assets/motion/motion_05.webp", title: "Swiss Kinetic Typography", tag: "Motion Loop", type: "image", aspect: "16:9" },
+        { url: "assets/motion/motion_06.webp", title: "VOLT ACOUSTICS — Sonic Wave", tag: "Motion Loop", type: "image", aspect: "16:9" },
+        // Existing studio motion & special video works
         "https://youtu.be/OpwSI3ov7NI",
         "https://www.youtube.com/shorts/DDCfIg6Vq7o",
         "https://youtu.be/b2jZQe3A8EI",
@@ -218,6 +226,23 @@ window.PORTFOLIO_CONFIG = {
       defaultAspect: "1:1",
       defaultType: "image",
       items: [
+        // Series 01 — LUMÈA Botanicals (Skincare Concept Series)
+        { url: "assets/series/lumea_01.jpg", title: "LUMÈA — Pure Serum", tag: "Skincare Series", aspect: "1:1" },
+        { url: "assets/series/lumea_02.jpg", title: "LUMÈA — Deep Glow", tag: "Skincare Series", aspect: "1:1" },
+        { url: "assets/series/lumea_03.jpg", title: "LUMÈA — The 3-Step Ritual", tag: "Skincare Series", aspect: "1:1" },
+        // Series 02 — AURA Aesthetic Clinic (Medical Luxury Series)
+        { url: "assets/series/aura_01.jpg", title: "AURA CLINIC — Glass Skin", tag: "Clinic Series", aspect: "1:1" },
+        { url: "assets/series/aura_02.jpg", title: "AURA CLINIC — Skin Renewal", tag: "Clinic Series", aspect: "1:1" },
+        { url: "assets/series/aura_03.jpg", title: "AURA CLINIC — Skin Booster", tag: "Clinic Series", aspect: "1:1" },
+        // Series 03 — KURO Roastery (Specialty Coffee Series)
+        { url: "assets/series/kuro_01.jpg", title: "KURO ROASTERY — Cold Brew", tag: "Food & Beverage", aspect: "1:1" },
+        { url: "assets/series/kuro_02.jpg", title: "KURO ROASTERY — Roasted Daily", tag: "Food & Beverage", aspect: "1:1" },
+        { url: "assets/series/kuro_03.jpg", title: "KURO ROASTERY — House Blend", tag: "Food & Beverage", aspect: "1:1" },
+        // Series 04 — VOLT Audio (3D E-Commerce Tech Ads Series)
+        { url: "assets/series/volt_01.jpg", title: "VOLT AUDIO — Pro ANC", tag: "E-Commerce Ads", aspect: "1:1" },
+        { url: "assets/series/volt_02.jpg", title: "VOLT AUDIO — Pure Silence", tag: "E-Commerce Ads", aspect: "1:1" },
+        { url: "assets/series/volt_03.jpg", title: "VOLT AUDIO — Sound Engineered", tag: "E-Commerce Ads", aspect: "1:1" },
+        // Existing client graphic design works
         "https://drive.google.com/thumbnail?id=1-syw9UzN8-CDTWC8YtcMUKIlPy7K3oMM&sz=w1200",
         "https://drive.google.com/thumbnail?id=1Cfbuv8hBu6X0q6XOt8MbtQLJe5mdYkH-&sz=w1200",
         "https://drive.google.com/thumbnail?id=1dDnTB8WPwaPsBfKmZEco3G8WR5NDas8H&sz=w1200",
