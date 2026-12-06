@@ -256,13 +256,13 @@ window.PORTFOLIO_CONFIG = {
         { url: "https://drive.google.com/thumbnail?id=10FryoDiNq2O7YstOaPsO_Tz8v-6FTjMi&sz=w1200", title: "ภาพโฆษณาสินค้า #02", tag: "Product Ads", subcat: "ads", aspect: "1:1", type: "image" },
         { url: "https://drive.google.com/thumbnail?id=1VRMvFj5P8mVtqAhuemwd09u-RSENQHPL&sz=w1200", title: "ออกแบบใบปลิว & โปสเตอร์", tag: "Flyer Design", subcat: "ads", aspect: "1:1", type: "image" },
 
-        // (01b) ออกแบบเมนูอาหาร — Authentic Thai Restaurant Menus
-        { url: "assets/thai-graphics/menu_01.jpg", title: "MK / ตี๋น้อย — เมนูบุฟเฟต์สุกี้ 299 / 399 / 499", tag: "Buffet Menu", subcat: "menu", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/menu_02.jpg", title: "TERRACOTTA — เมนูอาหารแนะนำ Signature", tag: "A La Carte Menu", subcat: "menu", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/menu_03.jpg", title: "SHABU & BEVERAGE — เมนูดาร์กสเลทหม้อไฟ", tag: "iPad Menu", subcat: "menu", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/menu_04.jpg", title: "ISAN CRAFT — เมนูอาหารอีสาน & ส้มตำ", tag: "Restaurant Menu", subcat: "menu", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/menu_05.jpg", title: "CHALKBOARD — เมนูอาหารตามสั่งในร้าน", tag: "Board Menu", subcat: "menu", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/menu_06.jpg", title: "AYUTTHAYA NOODLE — เมนูก๋วยเตี๋ยวเรือ & ต้มยำ", tag: "Noodle Menu", subcat: "menu", aspect: "4:5", type: "image" },
+        // (01b) ออกแบบเมนูอาหาร — Authentic Thai Restaurant & QSR Promotional Menus
+        { url: "assets/thai-graphics/menu_01.jpg", title: "SUKI HERITAGE — อิ่มจุใจ! ชุดสุกี้ซีฟู้ด 499.-", tag: "Heritage Suki Promo", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_02.jpg", title: "TEENOI ENERGY — บุฟเฟต์สุกี้-ชาบู 219.- อิ่มไม่อั้น", tag: "Mass Value Buffet", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_03.jpg", title: "BOLD-THAI QSR — กรอบสะใจ! ชุดอิ่มฟินยกแก๊ง 159.-", tag: "QSR Key Visual", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_04.jpg", title: "FRESH COMBO — สดใหม่ทุกวัน! เซ็ตคู่สุขภาพ 99.-", tag: "Modern Fresh Deal", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_05.jpg", title: "TERRACOTTA — อาหารแนะนำ Recommended Thai Signature", tag: "Botanical Menu", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_06.jpg", title: "CHALKBOARD — เมนูเด็ดประจำร้าน ก๋วยเตี๋ยว & อีสาน", tag: "Chalkboard Menu", subcat: "menu", aspect: "4:5", type: "image" },
 
         // (01c) ป้ายไวนิลหน้าร้าน — In-Situ Storefront Vinyl Banners
         { url: "assets/thai-graphics/vinyl_01.jpg", title: "เส้นสุข — ป้ายไวนิลร้านก๋วยเตี๋ยวเรือ", tag: "Storefront Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
