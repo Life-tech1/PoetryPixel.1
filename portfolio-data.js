@@ -257,25 +257,25 @@ window.PORTFOLIO_CONFIG = {
         { url: "https://drive.google.com/thumbnail?id=1VRMvFj5P8mVtqAhuemwd09u-RSENQHPL&sz=w1200", title: "ออกแบบใบปลิว & โปสเตอร์", tag: "Flyer Design", subcat: "ads", aspect: "1:1", type: "image" },
 
         // (01b) ออกแบบเมนูอาหาร — Authentic Thai Restaurant & QSR Promotional Menus
-        { url: "assets/thai-graphics/menu_01.jpg", title: "SUKI HERITAGE — อิ่มจุใจ! ชุดสุกี้ซีฟู้ด 499.-", tag: "Heritage Suki Promo", subcat: "menu", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/menu_02.jpg", title: "TEENOI ENERGY — บุฟเฟต์สุกี้-ชาบู 219.- อิ่มไม่อั้น", tag: "Mass Value Buffet", subcat: "menu", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/menu_03.jpg", title: "BOLD-THAI QSR — กรอบสะใจ! ชุดอิ่มฟินยกแก๊ง 159.-", tag: "QSR Key Visual", subcat: "menu", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/menu_04.jpg", title: "FRESH COMBO — สดใหม่ทุกวัน! เซ็ตคู่สุขภาพ 99.-", tag: "Modern Fresh Deal", subcat: "menu", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/menu_05.jpg", title: "TERRACOTTA — อาหารแนะนำ Recommended Thai Signature", tag: "Botanical Menu", subcat: "menu", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/menu_06.jpg", title: "CHALKBOARD — เมนูเด็ดประจำร้าน ก๋วยเตี๋ยว & อีสาน", tag: "Chalkboard Menu", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_01.jpg", title: "สุกี้มังกรทอง — อิ่มจุใจ! ชุดสุกี้ซีฟู้ด 499.-", tag: "Heritage Suki Promo", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_02.jpg", title: "ชาบูตี๋ใหญ่ — บุฟเฟต์สุกี้-ชาบู 219.- อิ่มไม่อั้น", tag: "Mass Value Buffet", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_03.jpg", title: "โกเด้ง ไก่กรอบหาดใหญ่ — กรอบสะใจ! ชุดอิ่มฟินยกแก๊ง 159.-", tag: "QSR Key Visual", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_04.jpg", title: "แซ่บนัว เฟรช — สดใหม่ทุกวัน! เซ็ตคู่แซ่บสุขภาพ 99.-", tag: "Modern Fresh Deal", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_05.jpg", title: "ครัวบ้านดิน — อาหารแนะนำ Recommended Thai Signature", tag: "Botanical Menu", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_06.jpg", title: "เส้นทอง โภชนา — เมนูเด็ดประจำร้าน ก๋วยเตี๋ยว & อีสาน", tag: "Chalkboard Menu", subcat: "menu", aspect: "4:5", type: "image" },
 
         // (01c) ป้ายไวนิลหน้าร้าน — In-Situ Storefront Vinyl Banners
-        { url: "assets/thai-graphics/vinyl_01.jpg", title: "เส้นสุข — ป้ายไวนิลร้านก๋วยเตี๋ยวเรือ", tag: "Storefront Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
-        { url: "assets/thai-graphics/vinyl_02.jpg", title: "ชานัวร์ — ป้ายไวนิลแขวนตั้งหน้าร้านชานม", tag: "Hanging Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
-        { url: "assets/thai-graphics/vinyl_03.jpg", title: "ทะเลเผา บางแสน — ป้ายไวนิลสี่เหลี่ยมจัตุรัส", tag: "Night Stall Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
+        { url: "assets/thai-graphics/vinyl_01.jpg", title: "เส้นสุข — ป้ายไวนิลร้านก๋วยเตี๋ยวเรืออยุธยา", tag: "Storefront Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
+        { url: "assets/thai-graphics/vinyl_02.jpg", title: "ชานัวร์ CHA NOIR — ป้ายไวนิลแขวนร้านชานมไข่มุก", tag: "Hanging Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
+        { url: "assets/thai-graphics/vinyl_03.jpg", title: "ทะเลเผา บางแสน — ป้ายไวนิลร้านซีฟู้ดกลางคืน", tag: "Night Stall Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
         { url: "assets/thai-graphics/vinyl_04.jpg", title: "สดใส มินิมาร์ท — ป้ายไวนิลกันสาดร้านค้า", tag: "Shopfront Fascia", subcat: "vinyl", aspect: "1:1", type: "image" },
-        { url: "assets/thai-graphics/vinyl_05.jpg", title: "กรอบสะใจ — ป้ายไวนิลไก่ทอดหาดใหญ่", tag: "Street Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
-        { url: "assets/thai-graphics/vinyl_06.jpg", title: "Spin Day — ป้ายไวนิลร้านซักอบรีด 24 ชม.", tag: "Business Signage", subcat: "vinyl", aspect: "1:1", type: "image" },
+        { url: "assets/thai-graphics/vinyl_05.jpg", title: "โกเด้ง ไก่กรอบ — ป้ายไวนิลไก่ทอดหาดใหญ่", tag: "Street Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
+        { url: "assets/thai-graphics/vinyl_06.jpg", title: "SPIN DAY 24 ชม. — ป้ายร้านสะดวกซัก 24 ชั่วโมง", tag: "Business Signage", subcat: "vinyl", aspect: "1:1", type: "image" },
 
         // (01d) สื่อสิ่งพิมพ์ — Standee, Table Tent & Promotional Flyer
-        { url: "assets/thai-graphics/print_01.jpg", title: "SHABU 219.- — ป้ายสแตนดี้หน้าร้าน (X-Stand)", tag: "Roll-Up Standee", subcat: "print", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/print_02.jpg", title: "SEASONAL DRINKS — ป้ายอะคริลิคตั้งโต๊ะคาเฟ่", tag: "Table Tent", subcat: "print", aspect: "4:5", type: "image" },
-        { url: "assets/thai-graphics/print_03.jpg", title: "GRAND OPENING — ใบปลิวโปรโมชันเปิดสาขาใหม่", tag: "A5 Print Flyer", subcat: "print", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/print_01.jpg", title: "ชาบูตี๋ใหญ่ 219.- — ป้ายสแตนดี้หน้าร้าน (X-Stand)", tag: "Roll-Up Standee", subcat: "print", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/print_02.jpg", title: "ชานัวร์ — ป้ายอะคริลิคตั้งโต๊ะคาเฟ่ Signature Drinks", tag: "Table Tent", subcat: "print", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/print_03.jpg", title: "ครัวบ้านดิน — ใบปลิวโปรโมชันเปิดสาขาใหม่ (-20%)", tag: "A5 Print Flyer", subcat: "print", aspect: "4:5", type: "image" },
       ],
     },
     {
