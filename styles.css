@@ -714,12 +714,21 @@ body.has-cursor .cursor {
   color: var(--stone);
 }
 
-/* Intro filter (Commercial & Film) */
+/* Intro filter (Commercial & Film + Graphic Design subcategories) */
 .filter {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 8px 12px;
   margin-top: 6px;
+}
+
+.intro-left .filter + .deck-controls {
+  margin-top: 18px;
+}
+
+.gallery > .group-label:first-child {
+  margin-top: 0;
 }
 
 .filter-btn {

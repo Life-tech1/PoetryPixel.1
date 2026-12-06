@@ -17,7 +17,16 @@
     th: {
       "hero.caption": "งานกราฟิก โมชัน และตัดต่อวิดีโอ — คัดสรรผลงานจริงด้านล่าง",
 
-      "sec.01.desc": "ภาพสินค้า แบนเนอร์ และกราฟิกคุมโทนร้านค้า",
+      "sec.01.desc": "ภาพสินค้า เมนูอาหาร ป้ายไวนิลหน้าร้าน และสื่อสิ่งพิมพ์ครบวงจร",
+      "sec.01.fAll": "ทั้งหมด",
+      "sec.01.fAds": "ภาพโฆษณา",
+      "sec.01.fMenu": "เมนูอาหาร",
+      "sec.01.fVinyl": "ป้ายไวนิล",
+      "sec.01.fPrint": "สื่อสิ่งพิมพ์",
+      "sec.01.gAds": "(01a) ภาพโฆษณา & แบนเนอร์",
+      "sec.01.gMenu": "(01b) ออกแบบเมนูอาหาร",
+      "sec.01.gVinyl": "(01c) ป้ายไวนิลหน้าร้าน",
+      "sec.01.gPrint": "(01d) สื่อสิ่งพิมพ์ & ป้ายตั้งโต๊ะ",
       "sec.02.desc": "ภาพนิ่งขยับได้ อินโทร และโมชันประกอบคลิป",
       "sec.03.desc": "ตัดต่อคลิปแนวตั้งสำหรับ Reels, TikTok และ Shorts",
       "sec.02.archiveLabel": "(02b) คลังงาน Motion ลูกค้า",
@@ -41,7 +50,16 @@
     en: {
       "hero.caption": "Selected graphic, motion, and video works — scroll to explore.",
 
-      "sec.01.desc": "Product visuals, banners, and brand graphics.",
+      "sec.01.desc": "Product ads, restaurant menus, storefront vinyls, and commercial print.",
+      "sec.01.fAll": "All",
+      "sec.01.fAds": "Ads & Banners",
+      "sec.01.fMenu": "Food Menus",
+      "sec.01.fVinyl": "Vinyl Banners",
+      "sec.01.fPrint": "Print & Standee",
+      "sec.01.gAds": "(01a) Ads & Social Banners",
+      "sec.01.gMenu": "(01b) Restaurant Food Menus",
+      "sec.01.gVinyl": "(01c) Storefront Vinyl Banners",
+      "sec.01.gPrint": "(01d) Print, Standee & Flyers",
       "sec.02.desc": "Motion graphics, intros, and moving visuals.",
       "sec.03.desc": "Vertical edits for Reels, TikTok, and Shorts.",
       "sec.02.archiveLabel": "(02b) Client Motion Archive",
@@ -168,6 +186,7 @@
       isAnimated,
       archive: Boolean(obj.archive),
       curated: Boolean(obj.curated),
+      subcat: obj.subcat || "",
       embedUrl,
     };
   }
@@ -409,6 +428,34 @@
       next,
       setCounter(n) { counter.textContent = `${String(n + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`; },
     };
+  }
+
+  function buildGraphicsFilter(onChange) {
+    const filter = el("div", "filter");
+    const defs = [
+      { key: "all", i18n: "sec.01.fAll" },
+      { key: "ads", i18n: "sec.01.fAds" },
+      { key: "menu", i18n: "sec.01.fMenu" },
+      { key: "vinyl", i18n: "sec.01.fVinyl" },
+      { key: "print", i18n: "sec.01.fPrint" },
+    ];
+    const buttons = [];
+    defs.forEach((d, i) => {
+      if (i > 0) filter.appendChild(el("span", "filter-sep", "·"));
+      const b = el("button", "filter-btn" + (i === 0 ? " active" : ""));
+      b.type = "button";
+      b.dataset.filterKey = d.key;
+      b.dataset.i18n = d.i18n;
+      buttons.push(b);
+      filter.appendChild(b);
+    });
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => {
+        buttons.forEach((x) => x.classList.toggle("active", x === b));
+        onChange(b.dataset.filterKey);
+      })
+    );
+    return { filter };
   }
 
   function buildFilter(section, onChange) {
@@ -853,7 +900,7 @@
     return { wrap, cycle: move };
   }
 
-  function buildIntro(section, lists, onCommercialFilter) {
+  function buildIntro(section, lists, onSectionFilter) {
     const intro = el("div", "intro spread");
     const left = introLeft(section);
     const right = el("div", "intro-right");
@@ -867,7 +914,7 @@
             ? lists.main
             : lists.main.filter((it) => it.category === key);
         cinema.setList(filtered);
-        onCommercialFilter && onCommercialFilter(key);
+        onSectionFilter && onSectionFilter(key);
       });
       left.appendChild(filter.filter);
     } else {
@@ -883,8 +930,20 @@
           lists.main[4], // Mega Flash 12.12
         ].filter(Boolean);
       } else if (section.widget === "peek") {
-        // Original 7 cohesive Graphic Design artworks
-        deck = lists.main.slice(0, 7);
+        // Curated mix across original Ads + Thai Menus + Storefront Vinyls + Print
+        deck = [
+          lists.main[0],  // Original Ads #01
+          lists.main[7],  // MK / Tee Noi Buffet Menu
+          lists.main[13], // Noodle Shop Vinyl
+          lists.main[1],  // Original Ads #02
+          lists.main[8],  // Terracotta Recommended Menu
+          lists.main[15], // Seafood Night Stall Vinyl
+          lists.main[19], // Mall Standee
+        ].filter(Boolean);
+        const gfxFilter = buildGraphicsFilter((key) => {
+          onSectionFilter && onSectionFilter(key);
+        });
+        left.appendChild(gfxFilter.filter);
       } else if (section.widget === "motion") {
         // Top 6 diverse flagship Motion Graphics (only center card animates)
         deck = [
@@ -1115,10 +1174,33 @@
     return g;
   }
 
+  function populateGraphicsGallery(g, main, filterKey = "all") {
+    g.innerHTML = "";
+    const groups = [
+      { key: "ads", i18n: "sec.01.gAds", pattern: [3, 4], aspect: "1 / 1" },
+      { key: "menu", i18n: "sec.01.gMenu", pattern: [3, 3], aspect: "4 / 5" },
+      { key: "vinyl", i18n: "sec.01.gVinyl", pattern: [3, 3], aspect: "1 / 1" },
+      { key: "print", i18n: "sec.01.gPrint", pattern: [3], aspect: "4 / 5" },
+    ];
+    const activeGroups = filterKey === "all" ? groups : groups.filter((grp) => grp.key === filterKey);
+    const activeItems = [];
+
+    activeGroups.forEach((grp) => {
+      const subItems = main.filter((it) => it.subcat === grp.key);
+      if (!subItems.length) return;
+      activeItems.push(...subItems);
+      const lbl = el("div", "group-label", I18N[currentLang]?.[grp.i18n] || "");
+      lbl.dataset.i18n = grp.i18n;
+      g.appendChild(lbl);
+      appendRhythmicRows(g, subItems, grp.pattern, { aspectOverride: grp.aspect });
+    });
+
+    withList(activeItems);
+  }
+
   function buildGalleryGraphics(section, lists) {
     const g = el("div", "gallery gallery-band");
-    // Original 7 cohesive graphic designs -> 3 + 4 (pure, zero extras)
-    appendRhythmicRows(g, lists.main, [3, 4]);
+    populateGraphicsGallery(g, lists.main, "all");
     return g;
   }
 
@@ -1148,16 +1230,20 @@
 
     const lists = buildLists(section);
     const galleryEl = buildGallery(section, lists);
-    const onFilter =
-      section.widget === "cinema"
-        ? (key) => {
-            const filtered =
-              key === "all"
-                ? lists.main
-                : lists.main.filter((it) => it.category === key);
-            populateCommercialGallery(galleryEl, filtered);
-          }
-        : null;
+    let onFilter = null;
+    if (section.widget === "cinema") {
+      onFilter = (key) => {
+        const filtered =
+          key === "all"
+            ? lists.main
+            : lists.main.filter((it) => it.category === key);
+        populateCommercialGallery(galleryEl, filtered);
+      };
+    } else if (section.widget === "peek") {
+      onFilter = (key) => {
+        populateGraphicsGallery(galleryEl, lists.main, key);
+      };
+    }
     sec.appendChild(buildIntro(section, lists, onFilter));
     sec.appendChild(galleryEl);
 
@@ -1516,12 +1602,12 @@
     const mot = catItems(["motion"]);
     const sht = catItems(["shortform"]);
     const slidesData = [
-      gfx[0], // Original Graphic Design #01
-      mot[0], // LUMÈA Botanical Poster
-      mot[6], // BRAND OPENER Poster
-      sht[5], // SUMI GRILL Poster
-      mot[7], // PRODUCT SPEC HUD Poster
-      mot[4], // Swiss Kinetic Type Poster
+      gfx[0],  // Original Graphic Design #01
+      gfx[7],  // Thai Buffet Menu
+      gfx[13], // Thai Storefront Vinyl
+      mot[6],  // BRAND OPENER Poster
+      sht[5],  // SUMI GRILL Poster
+      mot[7],  // PRODUCT SPEC HUD Poster
     ].filter((it) => it && it.thumb);
     if (!slidesData.length) return;
 

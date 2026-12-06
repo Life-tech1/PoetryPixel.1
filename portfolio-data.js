@@ -247,14 +247,35 @@ window.PORTFOLIO_CONFIG = {
       defaultAspect: "1:1",
       defaultType: "image",
       items: [
-        // Original 7 cohesive Graphic Design artworks (restored cleanly as (01) Priority)
-        "https://drive.google.com/thumbnail?id=1-syw9UzN8-CDTWC8YtcMUKIlPy7K3oMM&sz=w1200",
-        "https://drive.google.com/thumbnail?id=1Cfbuv8hBu6X0q6XOt8MbtQLJe5mdYkH-&sz=w1200",
-        "https://drive.google.com/thumbnail?id=1dDnTB8WPwaPsBfKmZEco3G8WR5NDas8H&sz=w1200",
-        "https://drive.google.com/thumbnail?id=1JM1JPhJ6sqJ9NzE-QNWV0wdKPkoJozWX&sz=w1200",
-        "https://drive.google.com/thumbnail?id=1ti_ZP2bNVDdTUQunnEO8uHa34QThvEjU&sz=w1200",
-        "https://drive.google.com/thumbnail?id=10FryoDiNq2O7YstOaPsO_Tz8v-6FTjMi&sz=w1200",
-        "https://drive.google.com/thumbnail?id=1VRMvFj5P8mVtqAhuemwd09u-RSENQHPL&sz=w1200",
+        // (01a) Original 7 cohesive Graphic Design artworks (ads & banners)
+        { url: "https://drive.google.com/thumbnail?id=1-syw9UzN8-CDTWC8YtcMUKIlPy7K3oMM&sz=w1200", title: "รับออกแบบกราฟิก — Design Banner", tag: "Graphic Ads", subcat: "ads", aspect: "1:1", type: "image" },
+        { url: "https://drive.google.com/thumbnail?id=1Cfbuv8hBu6X0q6XOt8MbtQLJe5mdYkH-&sz=w1200", title: "กราฟิกคุมโทน & คอนเทนต์", tag: "Brand Visual", subcat: "ads", aspect: "1:1", type: "image" },
+        { url: "https://drive.google.com/thumbnail?id=1dDnTB8WPwaPsBfKmZEco3G8WR5NDas8H&sz=w1200", title: "คุมโทนร้านอาหาร", tag: "Food Grid", subcat: "ads", aspect: "1:1", type: "image" },
+        { url: "https://drive.google.com/thumbnail?id=1JM1JPhJ6sqJ9NzE-QNWV0wdKPkoJozWX&sz=w1200", title: "ภาพคอนเทนต์โซเชียล", tag: "Social Ads", subcat: "ads", aspect: "1:1", type: "image" },
+        { url: "https://drive.google.com/thumbnail?id=1ti_ZP2bNVDdTUQunnEO8uHa34QThvEjU&sz=w1200", title: "ภาพโฆษณาสินค้า #01", tag: "Product Ads", subcat: "ads", aspect: "1:1", type: "image" },
+        { url: "https://drive.google.com/thumbnail?id=10FryoDiNq2O7YstOaPsO_Tz8v-6FTjMi&sz=w1200", title: "ภาพโฆษณาสินค้า #02", tag: "Product Ads", subcat: "ads", aspect: "1:1", type: "image" },
+        { url: "https://drive.google.com/thumbnail?id=1VRMvFj5P8mVtqAhuemwd09u-RSENQHPL&sz=w1200", title: "ออกแบบใบปลิว & โปสเตอร์", tag: "Flyer Design", subcat: "ads", aspect: "1:1", type: "image" },
+
+        // (01b) ออกแบบเมนูอาหาร — Authentic Thai Restaurant Menus
+        { url: "assets/thai-graphics/menu_01.jpg", title: "MK / ตี๋น้อย — เมนูบุฟเฟต์สุกี้ 299 / 399 / 499", tag: "Buffet Menu", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_02.jpg", title: "TERRACOTTA — เมนูอาหารแนะนำ Signature", tag: "A La Carte Menu", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_03.jpg", title: "SHABU & BEVERAGE — เมนูดาร์กสเลทหม้อไฟ", tag: "iPad Menu", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_04.jpg", title: "ISAN CRAFT — เมนูอาหารอีสาน & ส้มตำ", tag: "Restaurant Menu", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_05.jpg", title: "CHALKBOARD — เมนูอาหารตามสั่งในร้าน", tag: "Board Menu", subcat: "menu", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/menu_06.jpg", title: "AYUTTHAYA NOODLE — เมนูก๋วยเตี๋ยวเรือ & ต้มยำ", tag: "Noodle Menu", subcat: "menu", aspect: "4:5", type: "image" },
+
+        // (01c) ป้ายไวนิลหน้าร้าน — In-Situ Storefront Vinyl Banners
+        { url: "assets/thai-graphics/vinyl_01.jpg", title: "เส้นสุข — ป้ายไวนิลร้านก๋วยเตี๋ยวเรือ", tag: "Storefront Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
+        { url: "assets/thai-graphics/vinyl_02.jpg", title: "ชานัวร์ — ป้ายไวนิลแขวนตั้งหน้าร้านชานม", tag: "Hanging Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
+        { url: "assets/thai-graphics/vinyl_03.jpg", title: "ทะเลเผา บางแสน — ป้ายไวนิลสี่เหลี่ยมจัตุรัส", tag: "Night Stall Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
+        { url: "assets/thai-graphics/vinyl_04.jpg", title: "สดใส มินิมาร์ท — ป้ายไวนิลกันสาดร้านค้า", tag: "Shopfront Fascia", subcat: "vinyl", aspect: "1:1", type: "image" },
+        { url: "assets/thai-graphics/vinyl_05.jpg", title: "กรอบสะใจ — ป้ายไวนิลไก่ทอดหาดใหญ่", tag: "Street Vinyl", subcat: "vinyl", aspect: "1:1", type: "image" },
+        { url: "assets/thai-graphics/vinyl_06.jpg", title: "Spin Day — ป้ายไวนิลร้านซักอบรีด 24 ชม.", tag: "Business Signage", subcat: "vinyl", aspect: "1:1", type: "image" },
+
+        // (01d) สื่อสิ่งพิมพ์ — Standee, Table Tent & Promotional Flyer
+        { url: "assets/thai-graphics/print_01.jpg", title: "SHABU 219.- — ป้ายสแตนดี้หน้าร้าน (X-Stand)", tag: "Roll-Up Standee", subcat: "print", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/print_02.jpg", title: "SEASONAL DRINKS — ป้ายอะคริลิคตั้งโต๊ะคาเฟ่", tag: "Table Tent", subcat: "print", aspect: "4:5", type: "image" },
+        { url: "assets/thai-graphics/print_03.jpg", title: "GRAND OPENING — ใบปลิวโปรโมชันเปิดสาขาใหม่", tag: "A5 Print Flyer", subcat: "print", aspect: "4:5", type: "image" },
       ],
     },
     {
