@@ -1,0 +1,1324 @@
+/**
+ * ============================================================================
+ * POETRY PIXEL — APP LOGIC (Swiss Editorial Gallery Portfolio)
+ * Reads works from window.PORTFOLIO_CONFIG (portfolio-data.js).
+ * Renders 5 discipline sections: kinetic divider + intro spread + flush mosaic.
+ * ============================================================================
+ */
+
+(() => {
+  const CONFIG = window.PORTFOLIO_CONFIG;
+  if (!CONFIG) return;
+
+  /* ---------------------------------------------------------------------------
+   * 0. BILINGUAL DICTIONARY (TH / EN) — display headings stay Swiss English
+   * ------------------------------------------------------------------------- */
+  const I18N = {
+    th: {
+      "hero.caption": "รวมงานกราฟิก โมชัน และงานตัดต่อของ Poetry Pixel",
+
+      "sec.01.desc": "ภาพสินค้า แบนเนอร์ และกราฟิกคุมโทนร้านค้า",
+      "sec.02.desc": "ภาพนิ่งขยับได้ อินโทร และโมชันประกอบคลิป",
+      "sec.03.desc": "ตัดต่อคลิปแนวตั้งสำหรับ Reels, TikTok และ Shorts",
+      "sec.03.tiktokLabel": "(03b) คลัง TikTok",
+      "sec.04.desc": "คลิปคลินิก รีวิวเคส และคอนเทนต์ความรู้สุขภาพ",
+      "sec.05.desc": "ตัดต่อโฆษณา มิวสิกวิดีโอ และสารคดี",
+      "sec.05.fAll": "ทั้งหมด",
+      "sec.05.fCommercial": "โฆษณา",
+      "sec.05.fFilm": "หนัง & MV",
+
+      "sec.less": "− ย่อลง",
+      "toast.copyLink": "คัดลอกลิงก์แล้ว",
+    },
+    en: {
+      "hero.caption": "Selected graphic, motion, and video works by Poetry Pixel.",
+
+      "sec.01.desc": "Product visuals, banners, and brand graphics.",
+      "sec.02.desc": "Motion graphics, intros, and moving visuals.",
+      "sec.03.desc": "Vertical edits for Reels, TikTok, and Shorts.",
+      "sec.03.tiktokLabel": "(03b) TikTok Archive",
+      "sec.04.desc": "Clinic edits, case reviews, and health content.",
+      "sec.05.desc": "Brand commercials, music videos, and documentaries.",
+      "sec.05.fAll": "All",
+      "sec.05.fCommercial": "Commercial",
+      "sec.05.fFilm": "Film & MV",
+
+      "sec.less": "− Show fewer",
+      "toast.copyLink": "Link copied",
+    },
+  };
+
+  let currentLang = "th";
+
+  /* ---------------------------------------------------------------------------
+   * 1. SECTION DEFINITIONS — Graphic -> Motion -> Video Editing priority
+   * ------------------------------------------------------------------------- */
+  const SECTIONS = [
+    { id: "s01", num: "01", title: "Graphic Design.", titleLines: ["Graphic", "Design."], mainCats: ["graphics"], widget: "peek" },
+    { id: "s02", num: "02", title: "Motion Graphic.", titleLines: ["Motion", "Graphic."], mainCats: ["motion"], widget: "motion" },
+    { id: "s03", num: "03", title: "Short Content.", titleLines: ["Short", "Content."], mainCats: ["shortform"], tiktok: true, widget: "stack" },
+    { id: "s04", num: "04", title: "Clinic Reels.", titleLines: ["Clinic", "Reels."], mainCats: ["clinic"], widget: "spread" },
+    { id: "s05", num: "05", title: "Commercial & Film.", titleLines: ["Commercial", "& Film."], mainCats: ["commercial", "film"], widget: "cinema" },
+  ];
+
+  const showAllButtons = [];
+
+  /* ---------------------------------------------------------------------------
+   * 2. SMALL HELPERS
+   * ------------------------------------------------------------------------- */
+  function el(tag, className, text) {
+    const e = document.createElement(tag);
+    if (className) e.className = className;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function pad(i) {
+    return String(i + 1).padStart(2, "0");
+  }
+
+  function extractYouTubeId(url) {
+    try {
+      const parsed = new URL(url);
+      if (parsed.hostname.includes("youtu.be")) return parsed.pathname.slice(1).split("/")[0];
+      if (parsed.pathname.startsWith("/shorts/")) return parsed.pathname.split("/")[2];
+      return parsed.searchParams.get("v");
+    } catch {
+      return null;
+    }
+  }
+
+  function extractDriveId(url) {
+    const idParam = url.match(/[?&]id=([-\w]{20,})/);
+    if (idParam) return idParam[1];
+    const fileMatch = url.match(/\/d\/([-\w]{20,})/);
+    if (fileMatch) return fileMatch[1];
+    const fallback = url.match(/[-\w]{25,}/);
+    return fallback ? fallback[0] : null;
+  }
+
+  function normalizeItem(raw, cat, index) {
+    const obj = typeof raw === "string" ? { url: raw } : { ...raw };
+    const url = obj.url || "";
+    let platform = "web";
+    let platformLabel = "Project";
+    let mediaType = obj.type || cat.defaultType || "video";
+    let aspect = obj.aspect || cat.defaultAspect || "16:9";
+    let thumb = obj.thumb || "";
+    let embedUrl = "";
+
+    if (/\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(url) || /drive\.google\.com\/thumbnail/.test(url) || /lh3\.googleusercontent/.test(url)) {
+      mediaType = "image";
+      platform = "image";
+      platformLabel = "Graphic";
+      thumb = url;
+      if (!obj.aspect) aspect = "1:1";
+    } else if (/youtu\.be|youtube\.com/.test(url)) {
+      const id = extractYouTubeId(url);
+      const isShorts = /\/shorts\//.test(url);
+      platform = isShorts ? "shorts" : "youtube";
+      platformLabel = isShorts ? "YT Shorts" : "YouTube";
+      if (isShorts && !obj.aspect) aspect = "9:16";
+      thumb = obj.thumb || (id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : "");
+      embedUrl = id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : "";
+    } else if (/drive\.google\.com/.test(url)) {
+      const id = extractDriveId(url);
+      platform = "drive";
+      platformLabel = "Drive";
+      thumb = obj.thumb || (id ? `https://drive.google.com/thumbnail?id=${id}&sz=w900` : "");
+      embedUrl = id ? `https://drive.google.com/file/d/${id}/preview` : "";
+    } else if (/tiktok\.com/.test(url)) {
+      platform = "tiktok";
+      platformLabel = "TikTok";
+      aspect = "9:16";
+    }
+
+    const num = String(index + 1).padStart(2, "0");
+    const defaultTitle = mediaType === "image" ? `Visual Design #${num}` : `${obj.tag || cat.labelEn || "Project"} #${num}`;
+
+    return {
+      url,
+      title: obj.title || defaultTitle,
+      tag: obj.tag || cat.labelEn || "Project",
+      category: cat.id,
+      platform,
+      platformLabel,
+      mediaType,
+      aspect,
+      thumb,
+      embedUrl,
+    };
+  }
+
+  function catItems(ids) {
+    const out = [];
+    (CONFIG.categories || []).forEach((cat) => {
+      if (!ids.includes(cat.id)) return;
+      (cat.items || []).forEach((raw, i) => out.push(normalizeItem(raw, cat, i)));
+    });
+    return out;
+  }
+
+  function withList(list) {
+    list.forEach((it) => { it._list = list; });
+    return list;
+  }
+
+  function buildLists(section) {
+    const lists = { main: withList(catItems(section.mainCats)) };
+    if (section.tiktok) lists.tiktok = withList(catItems(["tiktok"]));
+    return lists;
+  }
+
+  function cursorFor(item) {
+    if (item.platform === "tiktok") return "OPEN";
+    if (item.mediaType === "image") return "VIEW";
+    return "PLAY";
+  }
+
+  function imageSrcFor(item, size) {
+    const id = extractDriveId(item.url);
+    if (id && (/drive\.google\.com/.test(item.url) || /lh3\.googleusercontent/.test(item.url))) {
+      return `https://lh3.googleusercontent.com/d/${id}=w${size}`;
+    }
+    return item.url;
+  }
+
+  /* ---------------------------------------------------------------------------
+   * 3. MEDIA / TILE PRIMITIVES (with Swiss paper fallback)
+   * ------------------------------------------------------------------------- */
+  function paperTileEl(item, index, cta) {
+    const p = el("span", "paper-tile");
+    const idxText =
+      typeof index === "number"
+        ? `(${String(index + 1).padStart(2, "0")})`
+        : index
+          ? `(${index})`
+          : "";
+    p.appendChild(el("span", "paper-index", idxText));
+    p.appendChild(el("span", "paper-label", item.title || ""));
+    p.appendChild(el("span", "paper-cta", cta));
+    return p;
+  }
+
+  function veilEl(item) {
+    const v = el("span", "tile-veil");
+    v.appendChild(el("span", "tile-icon", item.mediaType === "image" ? "+" : "▶"));
+    return v;
+  }
+
+  function wireImgFallback(img, item, indexLabel, container) {
+    let retried = false;
+    const ytId = /youtu\.be|youtube\.com/.test(item.url) ? extractYouTubeId(item.url) : null;
+
+    // YouTube returns a 120x90 gray placeholder when maxresdefault doesn't exist — swap to clean 16:9 mqdefault
+    if (ytId) {
+      img.addEventListener("load", () => {
+        if (!retried && img.naturalWidth <= 120 && /maxresdefault/.test(img.src)) {
+          retried = true;
+          img.src = `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`;
+        }
+      });
+    }
+
+    img.addEventListener("error", () => {
+      if (img.dataset.dead) return;
+      if (!retried && ytId) {
+        retried = true;
+        img.src = `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`;
+        return;
+      }
+      if (!retried && /drive\.google\.com/.test(item.url)) {
+        const id = extractDriveId(item.url);
+        if (id) {
+          retried = true;
+          img.src = `https://lh3.googleusercontent.com/d/${id}=w900`;
+          return;
+        }
+      }
+      img.dataset.dead = "1";
+      img.remove();
+      container.appendChild(paperTileEl(item, indexLabel, item.mediaType === "image" ? "VIEW ↗" : "PLAY ↗"));
+    });
+  }
+
+  function mountImageTile(container, item, indexLabel) {
+    const img = document.createElement("img");
+    img.className = "tile-img";
+    img.alt = item.title || "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    if (item.thumb) img.src = item.thumb;
+    container.appendChild(img);
+    wireImgFallback(img, item, indexLabel, container);
+  }
+
+  function setCardMedia(container, item, indexLabel) {
+    container.querySelectorAll(".tile-img, .paper-tile, .tile-veil").forEach((n) => n.remove());
+    if (item.platform === "tiktok") {
+      container.appendChild(paperTileEl(item, indexLabel, "OPEN ↗"));
+      return;
+    }
+    container.appendChild(veilEl(item));
+    mountImageTile(container, item, indexLabel);
+  }
+
+  function tile(item, index, opts = {}) {
+    const t = el("button", "media-tile");
+    t.type = "button";
+    if (opts.aspectOverride) t.style.aspectRatio = opts.aspectOverride;
+    else if (opts.aspect !== false) t.style.aspectRatio = (item.aspect || "16:9").replace(":", " / ");
+    t.setAttribute("aria-label", item.title || "Project");
+    t.dataset.cursor = cursorFor(item);
+    if (item.platform === "tiktok") {
+      t.appendChild(paperTileEl(item, index, "OPEN ↗"));
+    } else {
+      t.appendChild(veilEl(item));
+      mountImageTile(t, item, index);
+    }
+    t.addEventListener("click", () => openFromTile(item));
+    return t;
+  }
+
+  function row(cols, tiles) {
+    const r = el("div", `flush-grid flush-row row-${cols}`);
+    tiles.forEach((t) => r.appendChild(t));
+    return r;
+  }
+
+  function showAllButton(i18nKey, total) {
+    const btn = el("button", "show-all");
+    btn.type = "button";
+    btn.dataset.i18nKey = i18nKey;
+    btn.dataset.total = String(total);
+    btn.dataset.expanded = "0";
+    return btn;
+  }
+
+  function refreshShowAll(btn) {
+    const expanded = btn.dataset.expanded === "1";
+    const total = btn.dataset.total;
+    const more = I18N[currentLang][btn.dataset.i18nKey] || "";
+    const less = I18N[currentLang]["sec.less"] || "";
+    btn.textContent = expanded ? less : `${more} (${total})`;
+  }
+
+  function makeToggle(moreEl, btn) {
+    btn.addEventListener("click", () => {
+      const open = moreEl.classList.toggle("open");
+      btn.dataset.expanded = open ? "1" : "0";
+      refreshShowAll(btn);
+    });
+  }
+
+  /* ---------------------------------------------------------------------------
+   * 4. INTRO WIDGETS
+   * ------------------------------------------------------------------------- */
+  function introLeft(section) {
+    const left = el("div", "intro-left");
+    left.appendChild(el("span", "intro-index", `(${section.num})`));
+    const title = el("h3", "intro-title");
+    title.appendChild(el("span", "", section.titleLines[0]));
+    title.appendChild(el("span", "", section.titleLines[1]));
+    left.appendChild(title);
+    const copy = el("p", "intro-paragraph");
+    copy.dataset.i18n = `sec.${section.num}.desc`;
+    left.appendChild(copy);
+    return left;
+  }
+
+  function deckControls(section, total) {
+    const ctrl = el("div", "deck-controls");
+    const prev = el("button", "deck-btn", section.widget === "peek" ? "↑" : "←");
+    const counter = el("span", "deck-counter", `01 / ${String(total).padStart(2, "0")}`);
+    const next = el("button", "deck-btn", section.widget === "peek" ? "↓" : "→");
+    prev.type = "button";
+    next.type = "button";
+    ctrl.append(prev, counter, next);
+    return {
+      ctrl,
+      prev,
+      next,
+      setCounter(n) { counter.textContent = `${String(n + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`; },
+    };
+  }
+
+  function buildFilter(section, onChange) {
+    const filter = el("div", "filter");
+    const defs = [
+      { key: "all", i18n: `sec.${section.num}.fAll` },
+      { key: "commercial", i18n: `sec.${section.num}.fCommercial` },
+      { key: "film", i18n: `sec.${section.num}.fFilm` },
+    ];
+    const buttons = [];
+    defs.forEach((d, i) => {
+      if (i > 0) filter.appendChild(el("span", "filter-sep", "·"));
+      const b = el("button", "filter-btn" + (i === 0 ? " active" : ""));
+      b.type = "button";
+      b.dataset.filterKey = d.key;
+      b.dataset.i18n = d.i18n;
+      buttons.push(b);
+      filter.appendChild(b);
+    });
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => {
+        buttons.forEach((x) => x.classList.toggle("active", x === b));
+        onChange(b.dataset.filterKey);
+      })
+    );
+    return { filter };
+  }
+
+  /* Viewport-aware calm auto-cycle helper (pauses on hover & off-screen) */
+  function attachAutoCycle(targetEl, onTick, intervalMs = 3400) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return { reset() {} };
+    }
+    let timer = null;
+    let inView = false;
+    let paused = false;
+
+    function stop() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function start() {
+      stop();
+      if (!inView || paused) return;
+      timer = setInterval(() => {
+        if (!document.hidden && inView && !paused) onTick();
+      }, intervalMs);
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          inView = en.isIntersecting;
+          if (inView) start();
+          else stop();
+        });
+      },
+      { threshold: 0.35 }
+    );
+    io.observe(targetEl);
+
+    targetEl.addEventListener("mouseenter", () => { paused = true; stop(); });
+    targetEl.addEventListener("mouseleave", () => { paused = false; start(); });
+    targetEl.addEventListener("focusin", () => { paused = true; stop(); });
+    targetEl.addEventListener("focusout", () => { paused = false; start(); });
+
+    return {
+      reset() {
+        if (inView && !paused) start();
+      },
+    };
+  }
+
+  function buildStack(deck, onFrontChange) {
+    const wrap = el("div", "card-stack");
+    const N = deck.length;
+    const cards = deck.map((item, di) => {
+      const c = el("button", "stack-card");
+      c.type = "button";
+      c.dataset.cursor = cursorFor(item);
+      setCardMedia(c, item, pad(di));
+      wrap.appendChild(c);
+      return c;
+    });
+
+    let front = 0;
+    let hasAnimated = false;
+
+    function applySlots() {
+      cards.forEach((c, i) => {
+        const rel = (i - front + N) % N;
+        const prevSlot = c.dataset.slot || "";
+        const nextSlot =
+          rel === 0 ? "front" :
+          rel === 1 ? "mid" :
+          rel === 2 ? "back" :
+          hasAnimated && rel === N - 1 ? "exit" : "hidden";
+
+        // Teleport silently when recycling off-screen from exit -> hidden (no backward fly-through)
+        const teleport = (prevSlot === "exit" && nextSlot === "hidden") || (prevSlot === "hidden" && nextSlot === "exit");
+        c.classList.toggle("no-anim", teleport);
+        c.classList.toggle("dim-1", nextSlot === "mid");
+        c.classList.toggle("dim-2", nextSlot === "back");
+        c.dataset.slot = nextSlot;
+
+        if (nextSlot === "front") {
+          c.style.transform = "translate3d(-50%, calc(-50% + 24px), 0) scale(1) rotate(0deg)";
+          c.style.opacity = "1";
+          c.style.zIndex = "6";
+          c.style.pointerEvents = "auto";
+        } else if (nextSlot === "mid") {
+          c.style.transform = "translate3d(-50%, calc(-50% - 18px), 0) scale(0.91) rotate(0deg)";
+          c.style.opacity = "1";
+          c.style.zIndex = "5";
+          c.style.pointerEvents = "auto";
+        } else if (nextSlot === "back") {
+          c.style.transform = "translate3d(-50%, calc(-50% - 56px), 0) scale(0.82) rotate(0deg)";
+          c.style.opacity = "1";
+          c.style.zIndex = "4";
+          c.style.pointerEvents = "auto";
+        } else if (nextSlot === "exit") {
+          c.style.transform = "translate3d(-50%, calc(-50% - 148px), 0) scale(1.03) rotate(-1.5deg)";
+          c.style.opacity = "0";
+          c.style.zIndex = "7";
+          c.style.pointerEvents = "none";
+        } else {
+          c.style.transform = "translate3d(-50%, calc(-50% - 76px), 0) scale(0.76) rotate(0deg)";
+          c.style.opacity = "0";
+          c.style.zIndex = "1";
+          c.style.pointerEvents = "none";
+        }
+
+        if (teleport) {
+          requestAnimationFrame(() => c.classList.remove("no-anim"));
+        }
+      });
+      onFrontChange && onFrontChange(front);
+    }
+
+    function setFront(target) {
+      hasAnimated = true;
+      front = ((target % N) + N) % N;
+      applySlots();
+    }
+
+    cards.forEach((c, i) => {
+      c.addEventListener("click", () => {
+        if (i === front) openFromTile(deck[i]);
+        else {
+          setFront(i);
+          auto.reset();
+        }
+      });
+    });
+
+    applySlots();
+    const auto = attachAutoCycle(wrap, () => setFront(front + 1), 3200);
+    return {
+      wrap,
+      cycle: (dir) => {
+        setFront(front + dir);
+        auto.reset();
+      },
+    };
+  }
+
+  function buildSpread(deck, onFrontChange) {
+    const wrap = el("div", "spread-deck");
+    const N = deck.length;
+    const cards = deck.map((item, di) => {
+      const c = el("button", "spread-card");
+      c.type = "button";
+      c.dataset.cursor = cursorFor(item);
+      setCardMedia(c, item, pad(di));
+      wrap.appendChild(c);
+      return c;
+    });
+
+    let center = 0;
+    function idx(x) { return ((x % N) + N) % N; }
+
+    function applySlots() {
+      cards.forEach((c, i) => {
+        const rel = (i - center + N) % N;
+        const prev = c.dataset.slot || "";
+        const next =
+          rel === 0 ? "is-center" :
+          rel === N - 1 ? "is-left" :
+          rel === 1 ? "is-right" :
+          rel === N - 2 ? "is-exit-left" :
+          rel === 2 ? "is-stage-right" : "is-hidden";
+        const teleport =
+          (prev === "is-exit-left" && (next === "is-hidden" || next === "is-stage-right")) ||
+          ((prev === "is-hidden" || prev === "is-stage-right") && next === "is-exit-left");
+        c.className = `spread-card ${next}${teleport ? " no-anim" : ""}`;
+        c.dataset.slot = next;
+        if (teleport) requestAnimationFrame(() => c.classList.remove("no-anim"));
+      });
+      onFrontChange && onFrontChange(center);
+    }
+
+    cards.forEach((c, i) => {
+      c.addEventListener("click", () => {
+        if (i === center) openFromTile(deck[i]);
+        else {
+          center = i;
+          applySlots();
+          auto.reset();
+        }
+      });
+    });
+
+    applySlots();
+    const auto = attachAutoCycle(wrap, () => {
+      center = idx(center + 1);
+      applySlots();
+    }, 3500);
+
+    return {
+      wrap,
+      cycle: (dir) => {
+        center = idx(center + dir);
+        applySlots();
+        auto.reset();
+      },
+    };
+  }
+
+  function buildCinema(list) {
+    const wrap = el("div", "cinema-frame");
+    const back = el("div", "cinema-sheet cinema-sheet--back");
+    const mid = el("div", "cinema-sheet cinema-sheet--mid");
+    const front = el("div", "cinema-sheet cinema-sheet--front");
+    const media = el("div", "cinema-media");
+    const play = el("div", "cinema-play", "▶");
+    front.appendChild(media);
+    front.appendChild(play);
+    wrap.append(back, mid, front);
+    wrap.dataset.cursor = "PLAY";
+
+    let items = list.slice(0, 6);
+    let cur = 0;
+    let activeSlide = null;
+
+    function showSlide(item, animate) {
+      const slide = el("div", "cinema-slide");
+      setCardMedia(slide, item, pad(cur));
+
+      if (animate && activeSlide) {
+        const outgoing = activeSlide;
+        outgoing.classList.remove("is-entering");
+        outgoing.classList.add("is-leaving");
+        slide.classList.add("is-entering");
+        media.appendChild(slide);
+        setTimeout(() => outgoing.remove(), 860);
+      } else {
+        media.innerHTML = "";
+        media.appendChild(slide);
+      }
+      activeSlide = slide;
+    }
+
+    showSlide(items[0], false);
+
+    const auto = attachAutoCycle(wrap, () => {
+      if (items.length <= 1) return;
+      cur = (cur + 1) % items.length;
+      showSlide(items[cur], true);
+    }, 3800);
+
+    wrap.addEventListener("click", () => openFromTile(items[cur]));
+
+    return {
+      wrap,
+      setList(nextList) {
+        items = (nextList && nextList.length ? nextList : list).slice(0, 6);
+        cur = 0;
+        showSlide(items[0], true);
+        auto.reset();
+      },
+    };
+  }
+
+  function buildMotion(deck, onFrontChange) {
+    const wrap = el("div", "motion-deck");
+    const N = deck.length;
+    const cards = deck.map((item, di) => {
+      const c = el("button", "motion-card");
+      c.type = "button";
+      c.dataset.cursor = cursorFor(item);
+      setCardMedia(c, item, pad(di));
+      wrap.appendChild(c);
+      return c;
+    });
+
+    let center = 0;
+    function idx(x) { return ((x % N) + N) % N; }
+
+    function applySlots() {
+      cards.forEach((c, i) => {
+        const rel = (i - center + N) % N;
+        const prev = c.dataset.slot || "";
+        const next =
+          rel === 0 ? "is-center" :
+          rel === N - 1 ? "is-left" :
+          rel === 1 ? "is-right" :
+          rel === N - 2 ? "is-exit-left" :
+          rel === 2 ? "is-stage-right" : "is-hidden";
+        const teleport =
+          (prev === "is-exit-left" && (next === "is-hidden" || next === "is-stage-right")) ||
+          ((prev === "is-hidden" || prev === "is-stage-right") && next === "is-exit-left");
+        c.className = `motion-card ${next}${teleport ? " no-anim" : ""}`;
+        c.dataset.slot = next;
+        if (teleport) requestAnimationFrame(() => c.classList.remove("no-anim"));
+      });
+      onFrontChange && onFrontChange(center);
+    }
+
+    cards.forEach((c, i) => {
+      c.addEventListener("click", () => {
+        if (i === center) openFromTile(deck[i]);
+        else {
+          center = i;
+          applySlots();
+          auto.reset();
+        }
+      });
+    });
+
+    if (window.matchMedia("(pointer: fine)").matches) {
+      wrap.addEventListener("mousemove", (e) => {
+        const r = wrap.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width / 2) / r.width;
+        const dy = (e.clientY - r.top - r.height / 2) / r.height;
+        cards.forEach((c, i) => {
+          const isCenter = i === center;
+          const multX = isCenter ? -10 : 16;
+          const multY = isCenter ? -8 : 12;
+          c.style.translate = `${(dx * multX).toFixed(1)}px ${(dy * multY).toFixed(1)}px`;
+        });
+      });
+      wrap.addEventListener("mouseleave", () => {
+        cards.forEach((c) => { c.style.translate = "0px 0px"; });
+      });
+    }
+
+    applySlots();
+    const auto = attachAutoCycle(wrap, () => {
+      center = idx(center + 1);
+      applySlots();
+    }, 3600);
+
+    return {
+      wrap,
+      cycle: (dir) => {
+        center = idx(center + dir);
+        applySlots();
+        auto.reset();
+      },
+    };
+  }
+
+  function buildPeek(deck, onFrontChange) {
+    const wrap = el("div", "peek-wrap");
+    const stage = el("div", "peek");
+    const N = deck.length;
+    const cards = deck.map((item, di) => {
+      const c = el("button", "peek-card");
+      c.type = "button";
+      c.dataset.cursor = cursorFor(item);
+      setCardMedia(c, item, pad(di));
+      stage.appendChild(c);
+      return c;
+    });
+
+    const maskTop = el("div", "peek-mask-top");
+    const maskBottom = el("div", "peek-mask-bottom");
+    stage.append(maskTop, maskBottom);
+
+    const arrows = el("div", "peek-arrows");
+    const up = el("button", "peek-arrow", "↑");
+    const down = el("button", "peek-arrow", "↓");
+    up.type = "button";
+    down.type = "button";
+    arrows.append(up, down);
+    wrap.append(stage, arrows);
+
+    let cur = 0;
+    function idx(x) { return ((x % N) + N) % N; }
+
+    function applySlots() {
+      cards.forEach((c, i) => {
+        const rel = (i - cur + N) % N;
+        const prev = c.dataset.slot || "";
+        const next =
+          rel === 0 ? "is-center" :
+          rel === N - 1 ? "is-top" :
+          rel === 1 ? "is-bottom" :
+          rel === N - 2 ? "is-exit-top" :
+          rel === 2 ? "is-stage-bottom" : "is-hidden";
+        const teleport =
+          (prev === "is-exit-top" && (next === "is-hidden" || next === "is-stage-bottom")) ||
+          ((prev === "is-hidden" || prev === "is-stage-bottom") && next === "is-exit-top");
+        c.className = `peek-card ${next}${teleport ? " no-anim" : ""}`;
+        c.dataset.slot = next;
+        if (teleport) requestAnimationFrame(() => c.classList.remove("no-anim"));
+      });
+      onFrontChange && onFrontChange(cur);
+    }
+
+    function move(dir) {
+      cur = idx(cur + dir);
+      applySlots();
+      auto.reset();
+    }
+
+    cards.forEach((c, i) => {
+      c.addEventListener("click", () => {
+        if (i === cur) openFromTile(deck[i]);
+        else {
+          cur = i;
+          applySlots();
+          auto.reset();
+        }
+      });
+    });
+
+    up.addEventListener("click", () => move(-1));
+    down.addEventListener("click", () => move(1));
+
+    applySlots();
+    const auto = attachAutoCycle(wrap, () => {
+      cur = idx(cur + 1);
+      applySlots();
+    }, 3400);
+
+    return { wrap, cycle: move };
+  }
+
+  function buildIntro(section, lists, onCommercialFilter) {
+    const intro = el("div", "intro spread");
+    const left = introLeft(section);
+    const right = el("div", "intro-right");
+
+    if (section.widget === "cinema") {
+      const cinema = buildCinema(lists.main);
+      right.appendChild(cinema.wrap);
+      const filter = buildFilter(section, (key) => {
+        const filtered =
+          key === "all"
+            ? lists.main
+            : lists.main.filter((it) => it.category === key);
+        cinema.setList(filtered);
+        onCommercialFilter && onCommercialFilter(key);
+      });
+      left.appendChild(filter.filter);
+    } else {
+      let deck;
+      if (section.widget === "stack") {
+        // Curate high-clarity visual cards for the Short Content swipe-up showcase (keep first crisp Drive + YouTube Shorts)
+        const firstDrive = lists.main[0];
+        const ytShorts = lists.main.filter((it) => it.platform === "shorts" || it.platform === "youtube");
+        deck = [firstDrive, ...ytShorts].filter(Boolean).slice(0, 6);
+      } else if (section.widget === "peek") {
+        deck = lists.main.slice();
+      } else {
+        deck = lists.main.slice(0, Math.min(6, lists.main.length));
+      }
+      const ctrl = deckControls(section, deck.length);
+      let widget;
+      if (section.widget === "stack") widget = buildStack(deck, (n) => ctrl.setCounter(n));
+      else if (section.widget === "spread") widget = buildSpread(deck, (n) => ctrl.setCounter(n));
+      else if (section.widget === "motion") widget = buildMotion(deck, (n) => ctrl.setCounter(n));
+      else widget = buildPeek(deck, (n) => ctrl.setCounter(n));
+      ctrl.prev.addEventListener("click", () => widget.cycle(-1));
+      ctrl.next.addEventListener("click", () => widget.cycle(1));
+      right.appendChild(widget.wrap);
+      left.appendChild(ctrl.ctrl);
+    }
+
+    left.classList.add("reveal");
+    right.classList.add("reveal");
+    intro.append(left, right);
+    return intro;
+  }
+
+  /* ---------------------------------------------------------------------------
+   * 5. GALLERY BUILDERS — Show ALL works directly in flowing Behance rhythm (zero hidden!)
+   * ------------------------------------------------------------------------- */
+  function appendRhythmicRows(container, items, pattern, tileOpts = {}) {
+    let cursor = 0;
+    let p = 0;
+    while (cursor < items.length) {
+      const remaining = items.length - cursor;
+      let count = pattern[p % pattern.length];
+      if (remaining < count) count = remaining;
+      // Avoid lonely 1-item tail row by balancing with previous or using exact count
+      const slice = items.slice(cursor, cursor + count);
+      container.appendChild(row(count, slice.map((it, i) => tile(it, cursor + i, tileOpts))));
+      cursor += count;
+      p++;
+    }
+  }
+
+  function buildGalleryShort(section, lists) {
+    const g = el("div", "gallery gallery-band");
+    const main = lists.main;
+    const tiktok = lists.tiktok;
+
+    // 20 items -> 5 + 3 + 5 + 3 + 4 = 20 (zero orphans, all visible!)
+    appendRhythmicRows(g, main, [5, 3, 5, 3, 4]);
+
+    const label = el("div", "group-label");
+    label.dataset.i18n = "sec.03.tiktokLabel";
+    g.appendChild(label);
+    // 12 TikTok items -> 6 + 6 = 12 (all visible!)
+    appendRhythmicRows(g, tiktok, [6, 6]);
+
+    return g;
+  }
+
+  function buildGalleryClinic(section, lists) {
+    const g = el("div", "gallery gallery-band");
+    // 15 items -> 5 + 3 + 4 + 3 = 15 (zero orphans, all visible!)
+    appendRhythmicRows(g, lists.main, [5, 3, 4, 3]);
+    return g;
+  }
+
+  function populateCommercialGallery(g, main) {
+    g.innerHTML = "";
+    if (main.length >= 2) {
+      const asym = el("div", "flush-grid flush-row cinema-asym");
+      main.slice(0, 2).forEach((it, i) => asym.appendChild(tile(it, i, { aspect: false })));
+      g.appendChild(asym);
+    }
+    const rest = main.length >= 2 ? main.slice(2) : main;
+    // Show ALL remaining commercial/film items in clean 3-up / 4-up rows (no hidden items!)
+    let cursor = 0;
+    while (cursor < rest.length) {
+      const rem = rest.length - cursor;
+      const count = rem === 4 ? 4 : rem === 2 ? 2 : Math.min(3, rem);
+      const slice = rest.slice(cursor, cursor + count);
+      g.appendChild(row(count, slice.map((it, i) => tile(it, 2 + cursor + i, { aspectOverride: "16 / 9" }))));
+      cursor += count;
+    }
+  }
+
+  function buildGalleryCommercial(section, lists) {
+    const g = el("div", "gallery gallery-band");
+    populateCommercialGallery(g, lists.main);
+    return g;
+  }
+
+  function buildGalleryMotion(section, lists) {
+    const g = el("div", "gallery gallery-band");
+    const main = lists.main;
+    g.appendChild(row(3, main.slice(0, 3).map((it, i) => tile(it, i, { aspectOverride: "16 / 9" }))));
+    if (main.length > 3) {
+      const rest = main.slice(3);
+      g.appendChild(row(Math.min(4, rest.length), rest.map((it, i) => tile(it, i + 3, { aspectOverride: "16 / 9" }))));
+    }
+    return g;
+  }
+
+  function buildGalleryGraphics(section, lists) {
+    const g = el("div", "gallery gallery-band");
+    const main = lists.main;
+    g.appendChild(row(3, main.slice(0, 3).map((it, i) => tile(it, i))));
+    if (main.length > 3) {
+      const rest = main.slice(3);
+      g.appendChild(row(Math.min(4, rest.length), rest.map((it, i) => tile(it, i + 3))));
+    }
+    return g;
+  }
+
+  function buildGallery(section, lists) {
+    if (section.widget === "peek") return buildGalleryGraphics(section, lists);
+    if (section.widget === "motion") return buildGalleryMotion(section, lists);
+    if (section.widget === "stack") return buildGalleryShort(section, lists);
+    if (section.widget === "spread") return buildGalleryClinic(section, lists);
+    return buildGalleryCommercial(section, lists);
+  }
+
+  /* ---------------------------------------------------------------------------
+   * 6. SECTION ASSEMBLY
+   * ------------------------------------------------------------------------- */
+  function buildSection(section) {
+    const sec = el("section", "section");
+    sec.id = section.id;
+    sec.dataset.num = section.num;
+
+    const kinetic = el("div", "kinetic gallery-band");
+    kinetic.dataset.kinetic = "";
+    const kStar = el("span", "kinetic-star", "✳");
+    const kTitle = el("h2", "kinetic-title", section.title);
+    const kPlus = el("span", "kinetic-plus", "+");
+    kinetic.append(kStar, kTitle, kPlus);
+    sec.appendChild(kinetic);
+
+    const lists = buildLists(section);
+    const galleryEl = buildGallery(section, lists);
+    const onFilter =
+      section.widget === "cinema"
+        ? (key) => {
+            const filtered =
+              key === "all"
+                ? lists.main
+                : lists.main.filter((it) => it.category === key);
+            populateCommercialGallery(galleryEl, filtered);
+          }
+        : null;
+    sec.appendChild(buildIntro(section, lists, onFilter));
+    sec.appendChild(galleryEl);
+
+    return sec;
+  }
+
+  function renderSections() {
+    const root = document.getElementById("sections");
+    root.innerHTML = "";
+    SECTIONS.forEach((section) => root.appendChild(buildSection(section)));
+  }
+
+  /* ---------------------------------------------------------------------------
+   * 7. CINEMA LIGHTBOX
+   * ------------------------------------------------------------------------- */
+  const lightbox = document.getElementById("lightbox");
+  const lightboxBackdrop = document.getElementById("lightboxBackdrop");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const lightboxExternal = document.getElementById("lightboxExternal");
+  const lightboxTitle = document.getElementById("lightboxTitle");
+  const lightboxCount = document.getElementById("lightboxCount");
+  const lightboxMedia = document.getElementById("lightboxMedia");
+  const lightboxPrev = document.getElementById("lightboxPrev");
+  const lightboxNext = document.getElementById("lightboxNext");
+
+  let lightboxList = [];
+  let lightboxIndex = -1;
+
+  function renderLightbox() {
+    const item = lightboxList[lightboxIndex];
+    if (!item) return;
+    lightboxTitle.textContent = item.title || "Project";
+    lightboxCount.textContent = `${String(lightboxIndex + 1).padStart(2, "0")} / ${String(lightboxList.length).padStart(2, "0")}`;
+    lightboxExternal.href = item.url || "#";
+    lightboxMedia.classList.toggle("is-portrait", item.aspect === "9:16");
+    lightboxMedia.innerHTML = "";
+
+    if (item.mediaType === "image") {
+      const img = document.createElement("img");
+      img.src = imageSrcFor(item, 2000);
+      img.alt = item.title || "";
+      lightboxMedia.appendChild(img);
+    } else if (item.embedUrl) {
+      const iframe = document.createElement("iframe");
+      iframe.src = item.embedUrl;
+      iframe.title = item.title || "";
+      iframe.setAttribute("allow", "autoplay; fullscreen; picture-in-picture");
+      iframe.setAttribute("allowfullscreen", "");
+      iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      lightboxMedia.appendChild(iframe);
+    } else {
+      window.open(item.url, "_blank", "noopener,noreferrer");
+      closeLightbox();
+      return;
+    }
+
+    const showNav = lightboxList.length > 1;
+    lightboxPrev.style.display = showNav ? "flex" : "none";
+    lightboxNext.style.display = showNav ? "flex" : "none";
+  }
+
+  function openLightbox(item) {
+    const list = item._list || [item];
+    lightboxList = list;
+    lightboxIndex = Math.max(0, list.indexOf(item));
+    renderLightbox();
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    lightboxMedia.innerHTML = "";
+    document.body.style.overflow = "";
+  }
+
+  function stepLightbox(dir) {
+    if (lightboxList.length <= 1) return;
+    lightboxIndex = (lightboxIndex + dir + lightboxList.length) % lightboxList.length;
+    renderLightbox();
+  }
+
+  function openFromTile(item) {
+    if (item.platform === "tiktok") {
+      window.open(item.url, "_blank", "noopener,noreferrer");
+      return;
+    }
+    openLightbox(item);
+  }
+
+  lightboxClose?.addEventListener("click", closeLightbox);
+  lightboxBackdrop?.addEventListener("click", closeLightbox);
+  lightboxPrev?.addEventListener("click", () => stepLightbox(-1));
+  lightboxNext?.addEventListener("click", () => stepLightbox(1));
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
+  });
+
+  /* ---------------------------------------------------------------------------
+   * 8. LANGUAGE SWITCHER
+   * ------------------------------------------------------------------------- */
+  const langToggle = document.getElementById("langToggle");
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    langToggle?.querySelectorAll(".lang-opt").forEach((p) => {
+      p.classList.toggle("active", p.dataset.lang === lang);
+    });
+    document.querySelectorAll("[data-i18n]").forEach((elEl) => {
+      const value = I18N[lang]?.[elEl.dataset.i18n];
+      if (value != null) elEl.textContent = value;
+    });
+    showAllButtons.forEach(refreshShowAll);
+  }
+
+  langToggle?.addEventListener("click", () => {
+    applyLanguage(currentLang === "th" ? "en" : "th");
+  });
+
+  /* ---------------------------------------------------------------------------
+   * 9. HEADER / MENU / DOSSIER / STATIC BINDINGS
+   * ------------------------------------------------------------------------- */
+  const siteHeader = document.getElementById("siteHeader");
+  function onScroll() {
+    siteHeader?.classList.toggle("scrolled", window.scrollY > 24);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const menuToggle = document.getElementById("menuToggle");
+  const mobileDrawer = document.getElementById("mobileDrawer");
+  menuToggle?.addEventListener("click", () => {
+    const open = mobileDrawer.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(open));
+    mobileDrawer.setAttribute("aria-hidden", String(!open));
+  });
+  mobileDrawer?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileDrawer.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      mobileDrawer.setAttribute("aria-hidden", "true");
+    });
+  });
+
+  const dossier = document.getElementById("dossier");
+  const dossierPop = document.getElementById("dossierPop");
+  const dossierNum = document.getElementById("dossierNum");
+  dossier?.addEventListener("click", () => {
+    const open = dossierPop.classList.toggle("open");
+    dossier.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", (e) => {
+    if (
+      dossierPop.classList.contains("open") &&
+      !e.target.closest("#dossier") &&
+      !e.target.closest("#dossierPop")
+    ) {
+      dossierPop.classList.remove("open");
+      dossier.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  function buildDossier() {
+    const list = el("ul", "dossier-list");
+    const entries = [
+      { num: "00", label: "Cover", href: "#top" },
+      { num: "01", label: "Graphic Design", href: "#s01" },
+      { num: "02", label: "Motion Graphic", href: "#s02" },
+      { num: "03", label: "Short Content", href: "#s03" },
+      { num: "04", label: "Clinic Reels", href: "#s04" },
+      { num: "05", label: "Commercial & Film", href: "#s05" },
+      { num: "→", label: "Contact", href: "#contact" },
+    ];
+    entries.forEach((ent) => {
+      const a = el("a", "dossier-item");
+      a.href = ent.href;
+      a.appendChild(el("span", "dossier-item-num", ent.num));
+      a.appendChild(el("span", "", ent.label));
+      a.addEventListener("click", () => {
+        dossierPop.classList.remove("open");
+        dossier.setAttribute("aria-expanded", "false");
+      });
+      list.appendChild(a);
+    });
+    dossierPop.appendChild(list);
+  }
+
+  function observeDossier() {
+    const heroEl = document.querySelector(".hero");
+    const targets = [
+      { el: heroEl, num: "00" },
+      { el: document.getElementById("s01"), num: "01" },
+      { el: document.getElementById("s02"), num: "02" },
+      { el: document.getElementById("s03"), num: "03" },
+      { el: document.getElementById("s04"), num: "04" },
+      { el: document.getElementById("s05"), num: "05" },
+      { el: document.getElementById("contact"), num: "06" },
+    ].filter((t) => t.el);
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          const t = targets.find((x) => x.el === en.target);
+          if (t && dossierNum) dossierNum.textContent = t.num;
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+    targets.forEach((t) => io.observe(t.el));
+  }
+
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  const copyLinkBtn = document.getElementById("copyLinkBtn");
+  copyLinkBtn?.addEventListener("click", async () => {
+    const url = CONFIG.studio.facebookUrl || window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    showToast(I18N[currentLang]["toast.copyLink"]);
+  });
+
+  function playShowreel() {
+    const url = CONFIG.studio.showreelUrl || "https://youtu.be/7pFDqp_cQQY";
+    const id = extractYouTubeId(url);
+    openLightbox({
+      url,
+      title: "Poetry Pixel — Studio Showreel",
+      platform: "youtube",
+      platformLabel: "Showreel",
+      mediaType: "video",
+      aspect: "16:9",
+      thumb: "",
+      embedUrl: id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : "",
+      _list: null,
+    });
+  }
+  document.getElementById("watchShowreel")?.addEventListener("click", playShowreel);
+
+  /* ---------------------------------------------------------------------------
+   * 10. DEMAND-DRIVEN SPRING CURSOR (ZERO IDLE RAF BURN DURING SCROLL)
+   * ------------------------------------------------------------------------- */
+  function initCursor() {
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    const cursor = document.getElementById("cursor");
+    const cursorLabel = document.getElementById("cursorLabel");
+    if (!fine || !cursor) return;
+
+    document.body.classList.add("has-cursor");
+    let cx = -100, cy = -100, tx = -100, ty = -100;
+    let rafId = null;
+
+    const tick = () => {
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
+      if (Math.abs(tx - cx) > 0.25 || Math.abs(ty - cy) > 0.25) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        cx = tx;
+        cy = ty;
+        cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
+        rafId = null;
+      }
+    };
+
+    window.addEventListener("mousemove", (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (cx < -50) { cx = tx; cy = ty; }
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }, { passive: true });
+
+    // Smooth anchor navigation without overriding native trackpad momentum scroll
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      const id = a.getAttribute("href");
+      if (!id || id === "#") return;
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    document.addEventListener("mouseover", (e) => {
+      const t = e.target.closest ? e.target.closest("[data-cursor]") : null;
+      if (t) {
+        cursorLabel.textContent = t.dataset.cursor || "";
+        cursor.classList.add("is-pill");
+      } else {
+        cursor.classList.remove("is-pill");
+        cursorLabel.textContent = "";
+      }
+    });
+    document.addEventListener("mouseout", (e) => {
+      const next = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest("[data-cursor]") : null;
+      if (!next) {
+        cursor.classList.remove("is-pill");
+        cursorLabel.textContent = "";
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------------------
+   * 11. OBSERVERS & BOOT
+   * ------------------------------------------------------------------------- */
+  function observeKinetic() {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-visible");
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: "0px 0px -10px 0px" }
+    );
+    document.querySelectorAll("[data-kinetic]").forEach((n) => io.observe(n));
+  }
+
+  function observeReveal() {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-visible");
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    );
+    document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
+  }
+
+  renderSections();
+  buildDossier();
+  observeKinetic();
+  observeReveal();
+  observeDossier();
+  applyLanguage("th");
+  initCursor();
+  onScroll();
+})();
