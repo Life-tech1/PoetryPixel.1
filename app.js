@@ -752,11 +752,15 @@
           const isCenter = i === center;
           const multX = isCenter ? -10 : 16;
           const multY = isCenter ? -8 : 12;
-          c.style.translate = `${(dx * multX).toFixed(1)}px ${(dy * multY).toFixed(1)}px`;
+          c.style.setProperty("--px", `${(dx * multX).toFixed(1)}px`);
+          c.style.setProperty("--py", `${(dy * multY).toFixed(1)}px`);
         });
       });
       wrap.addEventListener("mouseleave", () => {
-        cards.forEach((c) => { c.style.translate = "0px 0px"; });
+        cards.forEach((c) => {
+          c.style.removeProperty("--px");
+          c.style.removeProperty("--py");
+        });
       });
     }
 
@@ -1558,7 +1562,7 @@
     // Continuous Cinema Rack-Focus: blocks softly unblur as they enter from bottom,
     // stay 100% razor-sharp in the middle sweet spot, and gently soften as they exit top.
     const blocks = Array.from(
-      document.querySelectorAll(".kinetic, .intro, .flush-row, .group-label, .archive-wrap, .contact-pair")
+      document.querySelectorAll(".kinetic, .intro-left, .flush-row, .group-label, .archive-wrap, .contact-pair")
     );
     blocks.forEach((b) => b.classList.add("focus-block"));
 
@@ -1645,6 +1649,131 @@
     scheduleUpdate();
   }
 
+
+  /* ---------------------------------------------------------------------------
+   * 11b. SCROLL-SCRUBBED DECK ASSEMBLE — cards start as ONE pile, tilt up and
+   *      deal out into their slots (1 -> 3) as the section scrolls into view.
+   * ------------------------------------------------------------------------- */
+  function initDeckAssemble() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const decks = Array.from(
+      document.querySelectorAll(".card-stack, .spread-deck, .motion-deck, .peek, .cinema-frame")
+    );
+    if (!decks.length) return;
+
+    const state = new Map();
+    const visible = new Set();
+    let rafId = null;
+
+    const clamp01 = (v) => Math.min(1, Math.max(0, v));
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+    const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    function targetFor(deck) {
+      const host = deck.closest(".intro-right") || deck.parentElement;
+      const r = host.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      const cy = r.top + r.height / 2;
+      // Pile while the deck sits low in the viewport, fully dealt by ~52% height
+      return clamp01((vh * 1.0 - cy) / (vh * 0.48));
+    }
+
+    function apply(deck, p) {
+      const isCinema = deck.classList.contains("cinema-frame");
+      const done = p >= 0.999;
+      deck.classList.toggle("is-assembling", !done);
+
+      // Whole deck: rises, tilts back to flat, scales up
+      if (done) {
+        deck.style.transform = "";
+      } else {
+        const w = easeOutCubic(clamp01(p / 0.75));
+        deck.style.transform =
+          `perspective(1400px) translate3d(0, ${((1 - w) * 80).toFixed(1)}px, 0) ` +
+          `rotateX(${((1 - w) * 16).toFixed(2)}deg) scale(${(0.86 + 0.14 * w).toFixed(4)})`;
+      }
+
+      if (isCinema) {
+        const f = easeInOutCubic(clamp01((p - 0.2) / 0.8));
+        if (done) deck.style.removeProperty("--fan");
+        else deck.style.setProperty("--fan", f.toFixed(3));
+        return;
+      }
+
+      const cards = Array.from(deck.children).filter((n) => /-card\b/.test(n.className));
+      if (done) {
+        cards.forEach((c) => {
+          c.style.removeProperty("--gx");
+          c.style.removeProperty("--gy");
+        });
+        return;
+      }
+
+      // Read each card's resting slot offset from the wrap centre (live, so it follows auto-cycle)
+      const offs = cards.map((c) => {
+        const m = new DOMMatrixReadOnly(getComputedStyle(c).transform);
+        return { x: m.m41 + c.offsetWidth / 2, y: m.m42 + c.offsetHeight / 2 };
+      });
+      const maxD = Math.max(1, ...offs.map((o) => Math.hypot(o.x, o.y)));
+
+      cards.forEach((c, i) => {
+        const o = offs[i];
+        // Farther cards deal out slightly later -> staggered fan-out
+        const delay = 0.22 * (Math.hypot(o.x, o.y) / maxD);
+        const local = easeInOutCubic(clamp01((p - 0.15 - delay) / (0.85 - delay)));
+        const k = 1 - local;
+        c.style.setProperty("--gx", `${(-o.x * k).toFixed(1)}px`);
+        c.style.setProperty("--gy", `${(-o.y * k).toFixed(1)}px`);
+      });
+    }
+
+    function tick() {
+      rafId = null;
+      let moving = false;
+      visible.forEach((deck) => {
+        const st = state.get(deck);
+        st.target = targetFor(deck);
+        const diff = st.target - st.cur;
+        // Inertial lerp so wheel steps feel like a continuous glide
+        st.cur = Math.abs(diff) < 0.0015 ? st.target : st.cur + diff * 0.12;
+        if (st.cur !== st.target) moving = true;
+        if (st.cur !== st.applied) {
+          apply(deck, st.cur);
+          st.applied = st.cur;
+        }
+      });
+      if (moving) schedule();
+    }
+
+    function schedule() {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    decks.forEach((deck) => {
+      deck.classList.add("deck-assemble");
+      const t = targetFor(deck);
+      state.set(deck, { cur: t, target: t, applied: t });
+      apply(deck, t);
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) visible.add(en.target);
+          else visible.delete(en.target);
+        });
+        schedule();
+      },
+      { rootMargin: "200px 0px 200px 0px", threshold: 0 }
+    );
+    decks.forEach((d) => io.observe(d));
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+  }
+
+
   /* ---------------------------------------------------------------------------
    * 12. OBSERVERS & BOOT
    * ------------------------------------------------------------------------- */
@@ -1685,6 +1814,7 @@
   observeReveal();
   observeDossier();
   initScrollMotionBlur();
+  initDeckAssemble();
   applyLanguage("th");
   initCursor();
   onScroll();

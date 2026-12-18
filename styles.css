@@ -794,6 +794,19 @@ body.has-cursor .cursor {
 .stack-card.dim-1::after { opacity: 0.1; }
 .stack-card.dim-2::after { opacity: 0.2; }
 
+.stack-card,
+.spread-card,
+.motion-card,
+.peek-card {
+  /* Scroll "pile -> deal out" offset (JS-driven) composed with mouse parallax */
+  translate: calc(var(--gx, 0px) + var(--px, 0px)) calc(var(--gy, 0px) + var(--py, 0px));
+}
+
+.deck-assemble {
+  transform-origin: 50% 65%;
+  will-change: transform;
+}
+
 .stack-card.no-anim,
 .spread-card.no-anim,
 .motion-card.no-anim,
@@ -946,11 +959,15 @@ body.has-cursor .cursor {
 }
 
 .cinema-sheet--back {
-  transform: rotate(-3deg) translate(-14px, 10px);
+  transform: rotate(calc(-3deg * var(--fan, 1))) translate(calc(-14px * var(--fan, 1)), calc(10px * var(--fan, 1)));
 }
 
 .cinema-sheet--mid {
-  transform: rotate(2deg) translate(12px, -8px);
+  transform: rotate(calc(2deg * var(--fan, 1))) translate(calc(12px * var(--fan, 1)), calc(-8px * var(--fan, 1)));
+}
+
+.cinema-frame.is-assembling .cinema-sheet {
+  transition: none;
 }
 
 .cinema-sheet--front {
