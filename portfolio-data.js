@@ -247,12 +247,6 @@ window.PORTFOLIO_CONFIG = {
       defaultAspect: "1:1",
       defaultType: "image",
       items: [
-        {
-          url: "assets/graphics/mango-sticky-rice-banner-full.jpg",
-          poster: "assets/graphics/mango-sticky-rice-banner-square.jpg",
-          title: "ป้ายไวนิล ข้าวเหนียวมูน แม่อ๋อย คุณหรั่ง",
-          tag: "Vinyl Banner",
-        },
         // Original 7 cohesive Graphic Design artworks (restored cleanly as (01) Priority)
         "https://drive.google.com/thumbnail?id=1-syw9UzN8-CDTWC8YtcMUKIlPy7K3oMM&sz=w1200",
         "https://drive.google.com/thumbnail?id=1Cfbuv8hBu6X0q6XOt8MbtQLJe5mdYkH-&sz=w1200",
