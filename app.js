@@ -18,22 +18,22 @@
       "hero.caption": "งานกราฟิก โมชัน และตัดต่อวิดีโอ — คัดสรรผลงานจริง",
 
       "sec.01.desc": "ภาพสินค้า แบนเนอร์ และกราฟิกคุมโทนร้านค้า",
-      "sec.02.desc": "ภาพนิ่งขยับได้ อินโทร และโมชันประกอบคลิป",
-      "sec.03.desc": "ตัดต่อคลิปแนวตั้งสำหรับ Reels, TikTok และ Shorts",
-      "sec.02.archiveLabel": "(02b) คลังงาน Motion ลูกค้า",
-      "sec.03.tiktokLabel": "(03b) คลัง TikTok",
-      "sec.03.archiveLabel": "(03b) คลังงาน Short Content & TikTok ลูกค้า",
-      "sec.04.archiveLabel": "(04b) คลังงานคลินิกเพิ่มเติม",
+      "sec.02.desc": "คลิปคลินิก รีวิวเคส และคอนเทนต์ความรู้สุขภาพ",
+      "sec.02.archiveLabel": "(02b) คลังงานคลินิกเพิ่มเติม",
+      "sec.03.desc": "ตัดต่อโฆษณา มิวสิกวิดีโอ และสารคดี",
+      "sec.03.fAll": "ทั้งหมด",
+      "sec.03.fCommercial": "โฆษณา",
+      "sec.03.fFilm": "หนัง & MV",
+      "sec.04.desc": "ตัดต่อคลิปแนวตั้งสำหรับ Reels, TikTok และ Shorts",
+      "sec.04.tiktokLabel": "(04b) คลัง TikTok",
+      "sec.04.archiveLabel": "(04b) คลังงาน Short Content & TikTok ลูกค้า",
       "archive.all": "ทั้งหมด",
       "archive.reels": "คลิปสั้นลูกค้า",
       "archive.tiktok": "TikTok",
       "archive.showMore": "+ ดูคลังผลงานทั้งหมด",
       "archive.showLess": "− ย่อรายการ",
-      "sec.04.desc": "คลิปคลินิก รีวิวเคส และคอนเทนต์ความรู้สุขภาพ",
-      "sec.05.desc": "ตัดต่อโฆษณา มิวสิกวิดีโอ และสารคดี",
-      "sec.05.fAll": "ทั้งหมด",
-      "sec.05.fCommercial": "โฆษณา",
-      "sec.05.fFilm": "หนัง & MV",
+      "sec.05.desc": "ภาพนิ่งขยับได้ อินโทร และโมชันประกอบคลิป",
+      "sec.05.archiveLabel": "(05b) คลังงาน Motion ลูกค้า",
 
       "sec.less": "− ย่อลง",
       "toast.copyLink": "คัดลอกลิงก์แล้ว",
@@ -42,22 +42,22 @@
       "hero.caption": "Selected graphic, motion, and video works — scroll to explore.",
 
       "sec.01.desc": "Product visuals, banners, and brand graphics.",
-      "sec.02.desc": "Motion graphics, intros, and moving visuals.",
-      "sec.03.desc": "Vertical edits for Reels, TikTok, and Shorts.",
-      "sec.02.archiveLabel": "(02b) Client Motion Archive",
-      "sec.03.tiktokLabel": "(03b) TikTok Archive",
-      "sec.03.archiveLabel": "(03b) Client Production & TikTok Archive",
-      "sec.04.archiveLabel": "(04b) Clinic Reel Archive",
+      "sec.02.desc": "Clinic edits, case reviews, and health content.",
+      "sec.02.archiveLabel": "(02b) Clinic Reel Archive",
+      "sec.03.desc": "Brand commercials, music videos, and documentaries.",
+      "sec.03.fAll": "All",
+      "sec.03.fCommercial": "Commercial",
+      "sec.03.fFilm": "Film & MV",
+      "sec.04.desc": "Vertical edits for Reels, TikTok, and Shorts.",
+      "sec.04.tiktokLabel": "(04b) TikTok Archive",
+      "sec.04.archiveLabel": "(04b) Client Production & TikTok Archive",
       "archive.all": "All",
       "archive.reels": "Client Reels",
       "archive.tiktok": "TikTok",
       "archive.showMore": "+ Expand archive",
       "archive.showLess": "− Collapse archive",
-      "sec.04.desc": "Clinic edits, case reviews, and health content.",
-      "sec.05.desc": "Brand commercials, music videos, and documentaries.",
-      "sec.05.fAll": "All",
-      "sec.05.fCommercial": "Commercial",
-      "sec.05.fFilm": "Film & MV",
+      "sec.05.desc": "Motion graphics, intros, and moving visuals.",
+      "sec.05.archiveLabel": "(05b) Client Motion Archive",
 
       "sec.less": "− Show fewer",
       "toast.copyLink": "Link copied",
@@ -67,14 +67,14 @@
   let currentLang = "th";
 
   /* ---------------------------------------------------------------------------
-   * 1. SECTION DEFINITIONS — Graphic -> Motion -> Video Editing priority
+   * 1. SECTION DEFINITIONS — Graphic -> Clinic -> Commercial -> Short -> Motion
    * ------------------------------------------------------------------------- */
   const SECTIONS = [
     { id: "s01", num: "01", title: "Graphic Design.", titleLines: ["Graphic", "Design."], mainCats: ["graphics"], widget: "peek" },
-    { id: "s02", num: "02", title: "Motion Graphic.", titleLines: ["Motion", "Graphic."], mainCats: ["motion"], widget: "motion" },
-    { id: "s03", num: "03", title: "Short Content.", titleLines: ["Short", "Content."], mainCats: ["shortform"], tiktok: true, widget: "stack" },
-    { id: "s04", num: "04", title: "Clinic Reels.", titleLines: ["Clinic", "Reels."], mainCats: ["clinic"], widget: "spread" },
-    { id: "s05", num: "05", title: "Commercial & Film.", titleLines: ["Commercial", "& Film."], mainCats: ["commercial", "film"], widget: "cinema" },
+    { id: "s02", num: "02", title: "Clinic Reels.", titleLines: ["Clinic", "Reels."], mainCats: ["clinic"], widget: "spread" },
+    { id: "s03", num: "03", title: "Commercial & Film.", titleLines: ["Commercial", "& Film."], mainCats: ["commercial", "film"], widget: "cinema" },
+    { id: "s04", num: "04", title: "Short Content.", titleLines: ["Short", "Content."], mainCats: ["shortform"], tiktok: true, widget: "stack" },
+    { id: "s05", num: "05", title: "Motion Graphic.", titleLines: ["Motion", "Graphic."], mainCats: ["motion"], widget: "motion" },
   ];
 
   const showAllButtons = [];
@@ -1058,12 +1058,12 @@
     const archived = lists.main.filter((it) => it.archive);
     withList(visual);
 
-    // 4 latest client TVC/Reels + 13 curated items -> 4 + 5 + 3 + 5 = 17
-    appendRhythmicRows(g, visual, [4, 5, 3, 5]);
+    // 4 latest client TVC/Reels + 8 flagship reels -> 4 + 5 + 3 = 12
+    appendRhythmicRows(g, visual, [4, 5, 3]);
 
     const archivePool = [...archived, ...lists.tiktok];
     if (archivePool.length) {
-      g.appendChild(buildArchiveIndex(archivePool, { labelKey: "sec.03.archiveLabel", tabs: true, initialVisible: 6 }));
+      g.appendChild(buildArchiveIndex(archivePool, { labelKey: "sec.04.archiveLabel", tabs: true, initialVisible: 6 }));
     }
 
     return g;
@@ -1079,7 +1079,7 @@
     appendRhythmicRows(g, visual, [5, 3]);
 
     if (archived.length) {
-      g.appendChild(buildArchiveIndex(archived, { labelKey: "sec.04.archiveLabel", initialVisible: 7 }));
+      g.appendChild(buildArchiveIndex(archived, { labelKey: "sec.02.archiveLabel", initialVisible: 7 }));
     }
     return g;
   }
@@ -1119,7 +1119,7 @@
     appendRhythmicRows(g, visual, [3, 3, 3, 3, 3], { aspectOverride: "16 / 9" });
 
     if (archived.length) {
-      g.appendChild(buildArchiveIndex(archived, { labelKey: "sec.02.archiveLabel", initialVisible: 6 }));
+      g.appendChild(buildArchiveIndex(archived, { labelKey: "sec.05.archiveLabel", initialVisible: 6 }));
     }
     return g;
   }
@@ -1370,10 +1370,10 @@
     const entries = [
       { num: "00", label: "Cover", href: "#top" },
       { num: "01", label: "Graphic Design", href: "#s01" },
-      { num: "02", label: "Motion Graphic", href: "#s02" },
-      { num: "03", label: "Short Content", href: "#s03" },
-      { num: "04", label: "Clinic Reels", href: "#s04" },
-      { num: "05", label: "Commercial & Film", href: "#s05" },
+      { num: "02", label: "Clinic Reels", href: "#s02" },
+      { num: "03", label: "Commercial & Film", href: "#s03" },
+      { num: "04", label: "Short Content", href: "#s04" },
+      { num: "05", label: "Motion Graphic", href: "#s05" },
       { num: "→", label: "Contact", href: "#contact" },
     ];
     entries.forEach((ent) => {

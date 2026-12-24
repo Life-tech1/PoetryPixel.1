@@ -146,12 +146,12 @@ window.PORTFOLIO_CONFIG = {
         { url: "assets/shorts/short_06.webp", poster: "assets/shorts/short_06_poster.jpg", title: "SUMI GRILL — Crafted to Delight", tag: "Restaurant Reel", aspect: "9:16", type: "image" },
         { url: "assets/shorts/short_07.webp", poster: "assets/shorts/short_07_poster.jpg", title: "SUMI GRILL — Fire & Precision", tag: "Restaurant Reel", aspect: "9:16", type: "image" },
         { url: "assets/shorts/short_08.webp", poster: "assets/shorts/short_08_poster.jpg", title: "SUMI GRILL — Every Detail Counts", tag: "Restaurant Reel", aspect: "9:16", type: "image" },
-        // Row 3 — Curated 5 cleanest client product & lifestyle reels (verified studio aesthetics)
-        { url: "https://youtube.com/shorts/TVIm8bYkTaE", title: "PROVAMED — Mirror Acne Skincare", tag: "Skincare Reel", curated: true },
-        { url: "https://drive.google.com/file/d/1Bw9gd9U1zM5f-c_g8tiqC1L9_zlXVXl9/view", title: "CREATOR MIC — Studio Audio Review", tag: "Tech Gear", curated: true },
-        { url: "https://drive.google.com/file/d/1gcDRS4EGI56z3uCiiD6-5LjCbWvwPqXO/view", title: "DESK SETUP — 7-in-1 Cleaning Kit", tag: "Product Demo", curated: true },
-        { url: "https://drive.google.com/file/d/1PFht0iLXpMPuewLjCOi-ZATK-BfVud1z/view", title: "CHUBBY — Acne & Dark Spot Gel", tag: "Beauty Product", curated: true },
-        { url: "https://drive.google.com/file/d/1AEZfYjzOsAPP0QrvPPCSr1dPW45Yri29/view", title: "CHUBBY — Oatmeal Anti-Acne Soap", tag: "Beauty Product", curated: true },
+        // Hidden older client reels (preserved in comments if needed later)
+        // { url: "https://youtube.com/shorts/TVIm8bYkTaE", title: "PROVAMED — Mirror Acne Skincare", tag: "Skincare Reel", curated: true },
+        // { url: "https://drive.google.com/file/d/1Bw9gd9U1zM5f-c_g8tiqC1L9_zlXVXl9/view", title: "CREATOR MIC — Studio Audio Review", tag: "Tech Gear", curated: true },
+        // { url: "https://drive.google.com/file/d/1gcDRS4EGI56z3uCiiD6-5LjCbWvwPqXO/view", title: "DESK SETUP — 7-in-1 Cleaning Kit", tag: "Product Demo", curated: true },
+        // { url: "https://drive.google.com/file/d/1PFht0iLXpMPuewLjCOi-ZATK-BfVud1z/view", title: "CHUBBY — Acne & Dark Spot Gel", tag: "Beauty Product", curated: true },
+        // { url: "https://drive.google.com/file/d/1AEZfYjzOsAPP0QrvPPCSr1dPW45Yri29/view", title: "CHUBBY — Oatmeal Anti-Acne Soap", tag: "Beauty Product", curated: true },
         // Archived 15 client short-form reels -> Swiss Client Archive Index (100% preserved)
         { url: "https://drive.google.com/file/d/1hvPs_kwEv993fikgC8mY_bZQ53Hch6HX/view?usp=sharing", title: "CLOUD STUDIO — Vertical Commercial Cut", tag: "Commercial Reel", archive: true },
         { url: "https://drive.google.com/file/d/1mFcs9ZVIWbDKvpBvInzVBIFjP3aL_FJc/view", title: "BRAND CAMPAIGN — Vertical Showcase #02", tag: "Brand Reel", archive: true },
