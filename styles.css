@@ -303,6 +303,8 @@ body.has-cursor .cursor {
 
 .mobile-drawer.open {
   display: flex;
+  min-height: calc(100dvh - 58px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
 }
 
 .mobile-link {
@@ -540,6 +542,7 @@ body.has-cursor .cursor {
   font-size: 14px;
   line-height: 1.55;
   color: var(--ink-soft);
+  text-wrap: balance;
 }
 
 .hero-badges {
@@ -1843,7 +1846,8 @@ body.has-cursor .cursor {
   justify-content: center;
 }
 
-.lightbox-media iframe {
+.lightbox-media iframe,
+.lightbox-media video {
   width: 100%;
   aspect-ratio: 16 / 9;
   max-height: 78vh;
@@ -1851,10 +1855,12 @@ body.has-cursor .cursor {
   background: #000;
 }
 
-.lightbox-media.is-portrait iframe {
+.lightbox-media.is-portrait iframe,
+.lightbox-media.is-portrait video {
   width: min(380px, 100%);
   aspect-ratio: 9 / 16;
   max-height: 78vh;
+  object-fit: contain;
 }
 
 .lightbox-media img {

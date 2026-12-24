@@ -15,7 +15,7 @@
    * ------------------------------------------------------------------------- */
   const I18N = {
     th: {
-      "hero.caption": "งานกราฟิก โมชัน และตัดต่อวิดีโอ — คัดสรรผลงานจริงด้านล่าง",
+      "hero.caption": "งานกราฟิก โมชัน และตัดต่อวิดีโอ — คัดสรรผลงานจริง",
 
       "sec.01.desc": "ภาพสินค้า แบนเนอร์ และกราฟิกคุมโทนร้านค้า",
       "sec.02.desc": "ภาพนิ่งขยับได้ อินโทร และโมชันประกอบคลิป",
@@ -129,8 +129,13 @@
       mediaType = "image";
       platform = "image";
       platformLabel = isAnimated ? "Motion" : "Graphic";
-      thumb = poster || url;
+      thumb = poster || obj.thumb || url;
       if (!obj.aspect) aspect = "1:1";
+    } else if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url)) {
+      mediaType = "video";
+      platform = "video";
+      platformLabel = obj.tag || "HD Video";
+      thumb = poster || obj.thumb || "";
     } else if (/youtu\.be|youtube\.com/.test(url)) {
       const id = extractYouTubeId(url);
       const isShorts = /\/shorts\//.test(url);
@@ -233,12 +238,12 @@
     let retried = false;
     const ytId = /youtu\.be|youtube\.com/.test(item.url) ? extractYouTubeId(item.url) : null;
 
-    // YouTube returns a 120x90 gray placeholder when maxresdefault doesn't exist — swap to clean 16:9 mqdefault
+    // YouTube returns a 120x90 gray placeholder when maxresdefault doesn't exist — swap to sharper hqdefault
     if (ytId) {
       img.addEventListener("load", () => {
         if (!retried && img.naturalWidth <= 120 && /maxresdefault/.test(img.src)) {
           retried = true;
-          img.src = `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`;
+          img.src = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
         }
       });
     }
@@ -247,7 +252,7 @@
       if (img.dataset.dead) return;
       if (!retried && ytId) {
         retried = true;
-        img.src = `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`;
+        img.src = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
         return;
       }
       if (!retried && /drive\.google\.com/.test(item.url)) {
@@ -877,18 +882,18 @@
     } else {
       let deck;
       if (section.widget === "stack") {
-        // Feature the 6 sharpest 9:16 reels (only active front card animates, rest stay crisp static posters)
+        // Feature the 4 latest client TVC/Reels + 2 flagship reels
         deck = [
-          lists.main[5], // SUMI GRILL Crafted
-          lists.main[0], // Authentic Flavors
-          lists.main[3], // Glow Protocol
-          lists.main[2], // MONO Timeline
-          lists.main[1], // Weekend Vibe
-          lists.main[4], // Mega Flash 12.12
+          lists.main[0], // CORNER MOBILE Brand TVC
+          lists.main[1], // CORNER GO Launch TVC
+          lists.main[2], // CORNER MOBILE iPhone Duo (P'First)
+          lists.main[3], // CORNER GO P'Gun Campaign
+          lists.main[9], // SUMI GRILL Crafted
+          lists.main[4], // Authentic Flavors
         ].filter(Boolean);
       } else if (section.widget === "peek") {
-        // Original 7 cohesive Graphic Design artworks
-        deck = lists.main.slice(0, 7);
+        // Latest + original cohesive Graphic Design artworks (8 works)
+        deck = lists.main.slice(0, 8);
       } else if (section.widget === "motion") {
         // Top 6 diverse flagship Motion Graphics (only center card animates)
         deck = [
@@ -1053,8 +1058,8 @@
     const archived = lists.main.filter((it) => it.archive);
     withList(visual);
 
-    // 13 curated items -> 5 (Behance) + 3 (Sumi Grill) + 5 (Curated Client) = 13
-    appendRhythmicRows(g, visual, [5, 3, 5]);
+    // 4 latest client TVC/Reels + 13 curated items -> 4 + 5 + 3 + 5 = 17
+    appendRhythmicRows(g, visual, [4, 5, 3, 5]);
 
     const archivePool = [...archived, ...lists.tiktok];
     if (archivePool.length) {
@@ -1121,8 +1126,8 @@
 
   function buildGalleryGraphics(section, lists) {
     const g = el("div", "gallery gallery-band");
-    // Original 7 cohesive graphic designs -> 3 + 4 (pure, zero extras)
-    appendRhythmicRows(g, lists.main, [3, 4]);
+    // 1 latest signage mockup + 7 cohesive graphic designs -> 4 + 4
+    appendRhythmicRows(g, lists.main, [4, 4]);
     return g;
   }
 
@@ -1204,6 +1209,18 @@
       img.src = imageSrcFor(item, 2000);
       img.alt = item.title || "";
       lightboxMedia.appendChild(img);
+    } else if (item.platform === "video") {
+      const vid = document.createElement("video");
+      vid.controls = true;
+      vid.autoplay = true;
+      vid.playsInline = true;
+      vid.preload = "auto";
+      if (item.poster) vid.poster = item.poster;
+      const srcEl = document.createElement("source");
+      srcEl.src = item.url;
+      srcEl.type = "video/mp4";
+      vid.appendChild(srcEl);
+      lightboxMedia.appendChild(vid);
     } else if (item.embedUrl) {
       const iframe = document.createElement("iframe");
       iframe.src = item.embedUrl;
@@ -1236,6 +1253,9 @@
   function closeLightbox() {
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
+    lightboxMedia.querySelectorAll("video").forEach((v) => {
+      try { v.pause(); } catch {}
+    });
     lightboxMedia.innerHTML = "";
     document.body.style.overflow = "";
   }
@@ -1300,17 +1320,31 @@
 
   const menuToggle = document.getElementById("menuToggle");
   const mobileDrawer = document.getElementById("mobileDrawer");
+  function closeMobileDrawer() {
+    if (!mobileDrawer?.classList.contains("open")) return;
+    mobileDrawer.classList.remove("open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+    mobileDrawer.setAttribute("aria-hidden", "true");
+  }
   menuToggle?.addEventListener("click", () => {
     const open = mobileDrawer.classList.toggle("open");
     menuToggle.setAttribute("aria-expanded", String(open));
     mobileDrawer.setAttribute("aria-hidden", String(!open));
   });
   mobileDrawer?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileDrawer.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      mobileDrawer.setAttribute("aria-hidden", "true");
-    });
+    link.addEventListener("click", closeMobileDrawer);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMobileDrawer();
+  });
+  document.addEventListener("click", (e) => {
+    if (
+      mobileDrawer?.classList.contains("open") &&
+      !e.target.closest("#mobileDrawer") &&
+      !e.target.closest("#menuToggle")
+    ) {
+      closeMobileDrawer();
+    }
   });
 
   const dossier = document.getElementById("dossier");
@@ -1520,19 +1554,19 @@
     const mot = catItems(["motion"]);
     const sht = catItems(["shortform"]);
     const slidesData = [
-      gfx[0], // Original Graphic Design #01
-      mot[0], // LUMÈA Botanical Poster
-      mot[6], // BRAND OPENER Poster
-      sht[5], // SUMI GRILL Poster
-      mot[7], // PRODUCT SPEC HUD Poster
-      mot[4], // Swiss Kinetic Type Poster
-    ].filter((it) => it && it.thumb);
+      { ...mot[0], src: mot[0]?.thumb }, // LUMÈA Botanical Poster (16:9, zero clipped text)
+      { ...gfx[0], src: gfx[0]?.url },   // Mae Aoi Signage Mockup (landscape, clean framing)
+      { ...mot[6], src: mot[6]?.thumb }, // BRAND OPENER Poster
+      { ...sht[9], src: sht[9]?.thumb }, // SUMI GRILL Poster
+      { ...mot[7], src: mot[7]?.thumb }, // PRODUCT SPEC HUD Poster
+      { ...mot[4], src: mot[4]?.thumb }, // Swiss Kinetic Type Poster
+    ].filter((it) => it && (it.src || it.thumb));
     if (!slidesData.length) return;
 
     const imgs = slidesData.map((item, idx) => {
       const img = document.createElement("img");
       img.className = "hero-inline-slide" + (idx === 0 ? " is-active" : "");
-      img.src = item.thumb;
+      img.src = item.src || item.thumb;
       img.alt = item.title || "Selected work";
       img.decoding = "async";
       track.appendChild(img);

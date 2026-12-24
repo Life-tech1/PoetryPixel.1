@@ -131,6 +131,11 @@ window.PORTFOLIO_CONFIG = {
       descEn: "Fast-paced vertical edits engineered for retention on Reels, Shorts & TikTok",
       defaultAspect: "9:16",
       items: [
+        // Row 0 — Latest Client TVC & Campaign Reels (Native HD MP4 with Sound)
+        { url: "assets/videos/corner-mobile-tvc.mp4", poster: "assets/videos/corner-mobile-tvc_poster.jpg", title: "CORNER MOBILE — Brand TVC", tag: "TVC 9:16", aspect: "9:16", type: "video" },
+        { url: "assets/videos/corner-go-tvc.mp4", poster: "assets/videos/corner-go-tvc_poster.jpg", title: "CORNER GO — Launch TVC", tag: "TVC 9:16", aspect: "9:16", type: "video" },
+        { url: "assets/videos/corner-iphone-first.mp4", poster: "assets/videos/corner-iphone-first_poster.jpg", title: "CORNER MOBILE — iPhone Duo (P'First)", tag: "Product Reel", aspect: "9:16", type: "video" },
+        { url: "assets/videos/corner-go-gun.mp4", poster: "assets/videos/corner-go-gun_poster.jpg", title: "CORNER GO — P'Gun Campaign", tag: "Campaign Reel", aspect: "9:16", type: "video" },
         // Row 1 — 5 Flagship Behance Multi-Cut Vertical Reels (Static Poster at rest -> Hover-to-Play WebP)
         { url: "assets/shorts/short_01.webp", poster: "assets/shorts/short_01_poster.jpg", title: "AUTHENTIC FLAVORS — Thai Culinary Reel", tag: "Food & Dining", aspect: "9:16", type: "image" },
         { url: "assets/shorts/short_02.webp", poster: "assets/shorts/short_02_poster.jpg", title: "WEEKEND VIBE — Ari Cafe Reel", tag: "F&B Reel", aspect: "9:16", type: "image" },
@@ -151,7 +156,7 @@ window.PORTFOLIO_CONFIG = {
         { url: "https://drive.google.com/file/d/1hvPs_kwEv993fikgC8mY_bZQ53Hch6HX/view?usp=sharing", title: "CLOUD STUDIO — Vertical Commercial Cut", tag: "Commercial Reel", archive: true },
         { url: "https://drive.google.com/file/d/1mFcs9ZVIWbDKvpBvInzVBIFjP3aL_FJc/view", title: "BRAND CAMPAIGN — Vertical Showcase #02", tag: "Brand Reel", archive: true },
         { url: "https://drive.google.com/file/d/131Ns-nw0yL0k8t_7MB0cqSvGSf79duiG/view?usp=sharing", title: "MOTION HOOK — Fast Paced Opener", tag: "Short-Form", archive: true },
-        { url: "https://drive.google.com/file/d/1UQ9C9ol97r3J1AoRrFqgLlr59R1Rrx57/view?usp=sharing", title: "LIFEMOTION — Founder Talking Head #01", tag: "Talking Head", archive: true },
+        { url: "https://drive.google.com/file/d/1UQ9C9ol97r3J1AoRrFqgLlr59R1Rrx57/view?usp=sharing", title: "POETRY PIXEL — Founder Talking Head #01", tag: "Talking Head", archive: true },
         { url: "https://youtube.com/shorts/EKR1n6uQu1Q", title: "BANGKOK EYE CLINIC — Optical Care Promo", tag: "Clinic Intro", archive: true },
         { url: "https://youtu.be/LPFEhuNYmIA", title: "SIAM CAMPUS — Street Challenge 2.7M", tag: "Street Interview", archive: true },
         { url: "https://youtube.com/shorts/71QC2dUJwO8", title: "NIGHT MARKET — Lifestyle Duo Feature", tag: "Lifestyle", archive: true },
@@ -159,7 +164,7 @@ window.PORTFOLIO_CONFIG = {
         { url: "https://youtube.com/shorts/5nyjcpFhVJ4", title: "MAX SUPPLEMENT — Presenter Spotlight", tag: "Presenter Ad", archive: true },
         { url: "https://youtube.com/shorts/PVRuioNnGBA", title: "CLEANING PASTE — Stain Removal Demo", tag: "E-Commerce Ad", archive: true },
         { url: "https://youtube.com/shorts/qsnX7on2NoU", title: "JUVIE EXOGLOW — Travel Vlog Edit", tag: "Beauty Vlog", archive: true },
-        { url: "https://youtube.com/shorts/Xbj_gYgSJfA", title: "LIFEMOTION — Retention Hook Cut #02", tag: "Talking Head", archive: true },
+        { url: "https://youtube.com/shorts/Xbj_gYgSJfA", title: "POETRY PIXEL — Retention Hook Cut #02", tag: "Talking Head", archive: true },
         { url: "https://drive.google.com/file/d/1XlY2PiMiPRKv_PVI1CDz1E0K4j6ycoCk/view", title: "BODY SCRUB — Macro Texture Shot #01", tag: "Product Texture", archive: true },
         { url: "https://drive.google.com/file/d/1JKrP8bd0MiVHuSbSISaR1BDA3OYELgH5/view", title: "BODY SCRUB — Macro Texture Shot #02", tag: "Product Texture", archive: true },
         { url: "https://drive.google.com/file/d/1jBjAo907zXcIu2rib9q4pMpMV07uJ-WH/view", title: "KAWAII STUDIO — Unboxing Parcel Edit", tag: "Unboxing", archive: true },
@@ -177,13 +182,13 @@ window.PORTFOLIO_CONFIG = {
         "https://youtu.be/BP-v3Qacqkk",
         "https://youtu.be/ZefDXXIjz8g",
         "https://youtu.be/AQETlaYZiIY",
-        "https://youtu.be/Vic8NoGLrDA",
+        { url: "https://youtu.be/Vic8NoGLrDA", thumb: "https://i.ytimg.com/vi/Vic8NoGLrDA/hqdefault.jpg" },
         "https://youtu.be/1TR0l4mr0Rc",
-        "https://youtu.be/3SmEJ2zJMV4",
-        "https://youtu.be/7TEaiz9yt_Y",
+        { url: "https://youtu.be/3SmEJ2zJMV4", thumb: "https://i.ytimg.com/vi/3SmEJ2zJMV4/hqdefault.jpg" },
+        { url: "https://youtu.be/7TEaiz9yt_Y", thumb: "https://i.ytimg.com/vi/7TEaiz9yt_Y/hqdefault.jpg" },
         "https://youtu.be/awtQeg38xCE",
         "https://youtu.be/MElFZeqGNAY",
-        "https://youtu.be/8Am5o_wBrFI",
+        { url: "https://youtu.be/8Am5o_wBrFI", thumb: "https://i.ytimg.com/vi/8Am5o_wBrFI/hqdefault.jpg" },
       ],
     },
     {
@@ -197,7 +202,6 @@ window.PORTFOLIO_CONFIG = {
         "https://youtu.be/7pFDqp_cQQY",
         "https://youtu.be/a0-bkh5uixs",
         "https://youtu.be/BSN5My9DLbA",
-        "https://youtu.be/b2jZQe3A8EI",
         "https://youtu.be/T9xEJFWqB6A",
         "https://youtu.be/H5ji14AhWX4",
         "https://youtu.be/bn2VJz-cLYs",
@@ -247,6 +251,15 @@ window.PORTFOLIO_CONFIG = {
       defaultAspect: "1:1",
       defaultType: "image",
       items: [
+        // Latest Client Signage & Brand Mockup (contact details anonymized for portfolio)
+        {
+          url: "assets/graphics/mae-aoi-signage.jpg",
+          thumb: "assets/graphics/mae-aoi-signage_square.jpg",
+          title: "MAE AOI KHUN RANG — Signage & Brand Mockup",
+          tag: "Signage / Brand",
+          type: "image",
+          aspect: "1:1",
+        },
         // Original 7 cohesive Graphic Design artworks (restored cleanly as (01) Priority)
         "https://drive.google.com/thumbnail?id=1-syw9UzN8-CDTWC8YtcMUKIlPy7K3oMM&sz=w1200",
         "https://drive.google.com/thumbnail?id=1Cfbuv8hBu6X0q6XOt8MbtQLJe5mdYkH-&sz=w1200",
