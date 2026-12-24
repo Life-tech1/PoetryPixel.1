@@ -134,7 +134,7 @@ window.PORTFOLIO_CONFIG = {
         // Row 0 — Latest Client TVC & Campaign Reels (Native HD MP4 with Sound)
         { url: "assets/videos/corner-mobile-tvc.mp4", poster: "assets/videos/corner-mobile-tvc_poster.jpg", title: "CORNER MOBILE — Brand TVC", tag: "TVC 9:16", aspect: "9:16", type: "video" },
         { url: "assets/videos/corner-go-tvc.mp4", poster: "assets/videos/corner-go-tvc_poster.jpg", title: "CORNER GO — Launch TVC", tag: "TVC 9:16", aspect: "9:16", type: "video" },
-        { url: "assets/videos/corner-iphone-first.mp4", poster: "assets/videos/corner-iphone-first_poster.jpg", title: "CORNER MOBILE — ผ่อน iPhone ที่ไหนปลอดภัย (P'First)", tag: "Product Reel", aspect: "9:16", type: "video" },
+        { url: "assets/videos/corner-iphone-safe.mp4", poster: "assets/videos/corner-iphone-safe_poster.jpg", title: "CORNER MOBILE — ผ่อน iPhone ที่ไหนปลอดภัย (P'First)", tag: "Product Reel", aspect: "9:16", type: "video" },
         { url: "assets/videos/corner-go-gun.mp4", poster: "assets/videos/corner-go-gun_poster.jpg", title: "CORNER GO — P'Gun Campaign", tag: "Campaign Reel", aspect: "9:16", type: "video" },
         // Row 1 — 5 Flagship Behance Multi-Cut Vertical Reels (Static Poster at rest -> Hover-to-Play WebP)
         { url: "assets/shorts/short_01.webp", poster: "assets/shorts/short_01_poster.jpg", title: "AUTHENTIC FLAVORS — Thai Culinary Reel", tag: "Food & Dining", aspect: "9:16", type: "image" },
