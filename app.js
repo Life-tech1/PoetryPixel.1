@@ -1555,7 +1555,7 @@
     const sht = catItems(["shortform"]);
     const slidesData = [
       { ...mot[0], src: mot[0]?.thumb }, // LUMÈA Botanical Poster (16:9, zero clipped text)
-      { ...gfx[0], src: gfx[0]?.url },   // Mae Aoi Signage Mockup (landscape, clean framing)
+      { ...gfx[6], src: gfx[6]?.url },   // Mae Aoi Signage Mockup (landscape, clean framing)
       { ...mot[6], src: mot[6]?.thumb }, // BRAND OPENER Poster
       { ...sht[9], src: sht[9]?.thumb }, // SUMI GRILL Poster
       { ...mot[7], src: mot[7]?.thumb }, // PRODUCT SPEC HUD Poster

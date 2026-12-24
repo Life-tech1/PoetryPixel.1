@@ -134,7 +134,7 @@ window.PORTFOLIO_CONFIG = {
         // Row 0 — Latest Client TVC & Campaign Reels (Native HD MP4 with Sound)
         { url: "assets/videos/corner-mobile-tvc.mp4", poster: "assets/videos/corner-mobile-tvc_poster.jpg", title: "CORNER MOBILE — Brand TVC", tag: "TVC 9:16", aspect: "9:16", type: "video" },
         { url: "assets/videos/corner-go-tvc.mp4", poster: "assets/videos/corner-go-tvc_poster.jpg", title: "CORNER GO — Launch TVC", tag: "TVC 9:16", aspect: "9:16", type: "video" },
-        { url: "assets/videos/corner-iphone-first.mp4", poster: "assets/videos/corner-iphone-first_poster.jpg", title: "CORNER MOBILE — iPhone Duo (P'First)", tag: "Product Reel", aspect: "9:16", type: "video" },
+        { url: "assets/videos/corner-iphone-first.mp4", poster: "assets/videos/corner-iphone-first_poster.jpg", title: "CORNER MOBILE — ผ่อน iPhone ที่ไหนปลอดภัย (P'First)", tag: "Product Reel", aspect: "9:16", type: "video" },
         { url: "assets/videos/corner-go-gun.mp4", poster: "assets/videos/corner-go-gun_poster.jpg", title: "CORNER GO — P'Gun Campaign", tag: "Campaign Reel", aspect: "9:16", type: "video" },
         // Row 1 — 5 Flagship Behance Multi-Cut Vertical Reels (Static Poster at rest -> Hover-to-Play WebP)
         { url: "assets/shorts/short_01.webp", poster: "assets/shorts/short_01_poster.jpg", title: "AUTHENTIC FLAVORS — Thai Culinary Reel", tag: "Food & Dining", aspect: "9:16", type: "image" },
@@ -251,22 +251,21 @@ window.PORTFOLIO_CONFIG = {
       defaultAspect: "1:1",
       defaultType: "image",
       items: [
-        // Latest Client Signage & Brand Mockup (contact details anonymized for portfolio)
+        // Cover + Meme + Cohesive 6-dot Portfolio Slides (1 -> 2 -> 3 -> 4 -> 5 -> 6)
+        "https://drive.google.com/thumbnail?id=1-syw9UzN8-CDTWC8YtcMUKIlPy7K3oMM&sz=w1200",
+        "https://drive.google.com/thumbnail?id=1Cfbuv8hBu6X0q6XOt8MbtQLJe5mdYkH-&sz=w1200",
+        "https://drive.google.com/thumbnail?id=1ti_ZP2bNVDdTUQunnEO8uHa34QThvEjU&sz=w1200",
+        "https://drive.google.com/thumbnail?id=1dDnTB8WPwaPsBfKmZEco3G8WR5NDas8H&sz=w1200",
+        "https://drive.google.com/thumbnail?id=1JM1JPhJ6sqJ9NzE-QNWV0wdKPkoJozWX&sz=w1200",
+        "https://drive.google.com/thumbnail?id=10FryoDiNq2O7YstOaPsO_Tz8v-6FTjMi&sz=w1200",
         {
           url: "assets/graphics/mae-aoi-signage.jpg",
-          thumb: "assets/graphics/mae-aoi-signage_square.jpg",
-          title: "MAE AOI KHUN RANG — Signage & Brand Mockup",
-          tag: "Signage / Brand",
+          thumb: "assets/graphics/mae-aoi-vinyl-slide.jpg",
+          title: "ป้ายไวนิล — ข้าวเหนียวมูน แม่อ๋อย คุณหรั่ง",
+          tag: "Vinyl Signage",
           type: "image",
           aspect: "1:1",
         },
-        // Original 7 cohesive Graphic Design artworks (restored cleanly as (01) Priority)
-        "https://drive.google.com/thumbnail?id=1-syw9UzN8-CDTWC8YtcMUKIlPy7K3oMM&sz=w1200",
-        "https://drive.google.com/thumbnail?id=1Cfbuv8hBu6X0q6XOt8MbtQLJe5mdYkH-&sz=w1200",
-        "https://drive.google.com/thumbnail?id=1dDnTB8WPwaPsBfKmZEco3G8WR5NDas8H&sz=w1200",
-        "https://drive.google.com/thumbnail?id=1JM1JPhJ6sqJ9NzE-QNWV0wdKPkoJozWX&sz=w1200",
-        "https://drive.google.com/thumbnail?id=1ti_ZP2bNVDdTUQunnEO8uHa34QThvEjU&sz=w1200",
-        "https://drive.google.com/thumbnail?id=10FryoDiNq2O7YstOaPsO_Tz8v-6FTjMi&sz=w1200",
         "https://drive.google.com/thumbnail?id=1VRMvFj5P8mVtqAhuemwd09u-RSENQHPL&sz=w1200",
       ],
     },
