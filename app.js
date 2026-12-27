@@ -17,7 +17,12 @@
     th: {
       "hero.caption": "งานกราฟิก โมชัน และตัดต่อวิดีโอ — คัดสรรผลงานจริง",
 
-      "sec.01.desc": "ภาพสินค้า แบนเนอร์ และกราฟิกคุมโทนร้านค้า",
+      "sec.01.desc": "ภาพสินค้า แบนเนอร์ แบรนด์ดิ้ง และกราฟิกคุมโทนแบรนด์",
+      "sec.01.boardsLabel": "(01b) ผลงานกราฟิกเพิ่มเติม — แบรนด์ดิ้ง โฆษณา & อินโฟกราฟิก",
+      "sec.01.bAll": "ทั้งหมด",
+      "sec.01.bBrand": "Branding & Packaging",
+      "sec.01.bAds": "Ads & Key Visual",
+      "sec.01.bInfo": "Clinic & Infographic",
       "sec.02.desc": "คลิปคลินิก รีวิวเคส และคอนเทนต์ความรู้สุขภาพ",
       "sec.02.archiveLabel": "(02b) คลังงานคลินิกเพิ่มเติม",
       "sec.03.desc": "ตัดต่อโฆษณา มิวสิกวิดีโอ และสารคดี",
@@ -41,7 +46,12 @@
     en: {
       "hero.caption": "Selected graphic, motion, and video works — scroll to explore.",
 
-      "sec.01.desc": "Product visuals, banners, and brand graphics.",
+      "sec.01.desc": "Product visuals, branding, ad key visuals, and infographics.",
+      "sec.01.boardsLabel": "(01b) Selected Team Boards — Branding, Ads & Infographics",
+      "sec.01.bAll": "All",
+      "sec.01.bBrand": "Branding & Packaging",
+      "sec.01.bAds": "Ads & Key Visual",
+      "sec.01.bInfo": "Clinic & Infographic",
       "sec.02.desc": "Clinic edits, case reviews, and health content.",
       "sec.02.archiveLabel": "(02b) Clinic Reel Archive",
       "sec.03.desc": "Brand commercials, music videos, and documentaries.",
@@ -173,6 +183,9 @@
       isAnimated,
       archive: Boolean(obj.archive),
       curated: Boolean(obj.curated),
+      board: Boolean(obj.board),
+      group: obj.group || "",
+      layout: obj.layout || "",
       embedUrl,
     };
   }
@@ -231,6 +244,12 @@
   function veilEl(item) {
     const v = el("span", "tile-veil");
     v.appendChild(el("span", "tile-icon", item.mediaType === "image" ? "+" : "▶"));
+    if (item.board && item.title) {
+      const meta = el("span", "board-hover-meta");
+      if (item.tag) meta.appendChild(el("span", "board-hover-tag", item.tag));
+      meta.appendChild(el("span", "board-hover-title", item.title));
+      v.appendChild(meta);
+    }
     return v;
   }
 
@@ -337,6 +356,8 @@
     const t = el("button", "media-tile");
     t.type = "button";
     if (item.curated) t.classList.add("is-curated");
+    if (item.board) t.classList.add("is-board");
+    if (item.layout === "strip") t.classList.add("is-board-strip");
     if (opts.aspectOverride) t.style.aspectRatio = opts.aspectOverride;
     else if (opts.aspect !== false) t.style.aspectRatio = (item.aspect || "16:9").replace(":", " / ");
     t.setAttribute("aria-label", item.title || "Project");
@@ -892,8 +913,8 @@
           lists.main[4], // Authentic Flavors
         ].filter(Boolean);
       } else if (section.widget === "peek") {
-        // Latest + original cohesive Graphic Design artworks (8 works)
-        deck = lists.main.slice(0, 8);
+        // Original cohesive 1:1 Graphic Design overview slides (8 works)
+        deck = lists.main.filter((it) => !it.board).slice(0, 8);
       } else if (section.widget === "motion") {
         // Top 6 diverse flagship Motion Graphics (only center card animates)
         deck = [
@@ -1126,8 +1147,71 @@
 
   function buildGalleryGraphics(section, lists) {
     const g = el("div", "gallery gallery-band");
-    // 1 latest signage mockup + 7 cohesive graphic designs -> 4 + 4
-    appendRhythmicRows(g, lists.main, [4, 4]);
+    const signature = lists.main.filter((it) => !it.board);
+    const boards = lists.main.filter((it) => it.board);
+    withList(signature);
+
+    // Part (01a): Cohesive 1:1 signature graphic slides -> 4 + 4
+    appendRhythmicRows(g, signature, [4, 4]);
+
+    // Part (01b): Curated Team Boards (Branding, Ads & Key Visual, Clinic & Infographic)
+    if (boards.length) {
+      const wrap = el("div", "boards-wrap");
+      const head = el("div", "boards-head");
+      const label = el("div", "group-label");
+      label.dataset.i18n = "sec.01.boardsLabel";
+      head.appendChild(label);
+
+      const tabsEl = el("div", "archive-tabs boards-tabs");
+      const tabDefs = [
+        { key: "all", i18n: "sec.01.bAll" },
+        { key: "brand", i18n: "sec.01.bBrand" },
+        { key: "ads", i18n: "sec.01.bAds" },
+        { key: "info", i18n: "sec.01.bInfo" },
+      ];
+      let activeGroup = "all";
+      const gridEl = el("div", "boards-grid");
+
+      function renderBoards() {
+        gridEl.innerHTML = "";
+        const visible = activeGroup === "all" ? boards : boards.filter((b) => b.group === activeGroup);
+        const std = visible.filter((b) => b.layout !== "strip");
+        const strips = visible.filter((b) => b.layout === "strip");
+        withList([...std, ...strips]);
+
+        if (std.length) {
+          const stdPattern =
+            std.length === 1 ? [1] :
+            std.length === 8 ? [2, 3, 3] :
+            std.length === 4 || std.length === 2 ? [2, 2] : [3, 3, 3];
+          const stdAspect = std.length === 1 ? "3 / 2" : "16 / 10";
+          appendRhythmicRows(gridEl, std, stdPattern, { aspectOverride: stdAspect });
+        }
+        if (strips.length) {
+          appendRhythmicRows(gridEl, strips, [2, 2, 2], { aspectOverride: "47 / 20" });
+        }
+      }
+
+      const tabBtns = [];
+      tabDefs.forEach((td, ti) => {
+        const tb = el("button", "archive-tab" + (ti === 0 ? " is-active" : ""));
+        tb.type = "button";
+        tb.dataset.i18n = td.i18n;
+        tb.addEventListener("click", () => {
+          activeGroup = td.key;
+          tabBtns.forEach((x) => x.classList.toggle("is-active", x === tb));
+          renderBoards();
+        });
+        tabBtns.push(tb);
+        tabsEl.appendChild(tb);
+      });
+
+      head.appendChild(tabsEl);
+      wrap.append(head, gridEl);
+      renderBoards();
+      g.appendChild(wrap);
+    }
+
     return g;
   }
 
@@ -1555,11 +1639,11 @@
     const sht = catItems(["shortform"]);
     const slidesData = [
       { ...mot[0], src: mot[0]?.thumb }, // LUMÈA Botanical Poster (16:9, zero clipped text)
+      { ...gfx[8], src: gfx[8]?.thumb }, // THE SPHERE Campaign Board (16:10, luxury dark editorial)
       { ...gfx[6], src: gfx[6]?.url },   // Mae Aoi Signage Mockup (landscape, clean framing)
       { ...mot[6], src: mot[6]?.thumb }, // BRAND OPENER Poster
       { ...sht[9], src: sht[9]?.thumb }, // SUMI GRILL Poster
       { ...mot[7], src: mot[7]?.thumb }, // PRODUCT SPEC HUD Poster
-      { ...mot[4], src: mot[4]?.thumb }, // Swiss Kinetic Type Poster
     ].filter((it) => it && (it.src || it.thumb));
     if (!slidesData.length) return;
 

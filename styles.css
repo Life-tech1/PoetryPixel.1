@@ -828,6 +828,7 @@ body.has-cursor .cursor {
 .stack-card .tile-veil {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: rgba(11, 11, 11, 0);
   display: flex;
   align-items: center;
@@ -1270,6 +1271,7 @@ body.has-cursor .cursor {
   margin-top: 4px;
 }
 
+.row-1 { grid-template-columns: 1fr; }
 .row-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1329,6 +1331,7 @@ body.has-cursor .cursor {
 .tile-veil {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: rgba(11, 11, 11, 0);
   display: flex;
   align-items: center;
@@ -1371,6 +1374,94 @@ body.has-cursor .cursor {
 
 .media-tile.is-curated:hover .tile-img {
   filter: saturate(1) contrast(1);
+}
+
+/* Curated Team Boards — crisp studio-white museum plates */
+.boards-wrap {
+  margin-top: 52px;
+}
+
+.boards-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: 16px;
+}
+
+.boards-head .group-label {
+  margin: 0;
+}
+
+.boards-tabs {
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.media-tile.is-board {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(11, 11, 11, 0.08);
+}
+
+.media-tile.is-board .tile-img {
+  transition: transform 0.65s var(--ease), opacity 0.4s ease;
+}
+
+.media-tile.is-board:hover .tile-img {
+  transform: scale(1.028);
+}
+
+.media-tile.is-board .tile-veil {
+  background: linear-gradient(180deg, rgba(11, 11, 11, 0) 45%, rgba(11, 11, 11, 0) 100%);
+  transition: background 0.32s ease;
+}
+
+.media-tile.is-board:hover .tile-veil {
+  background: linear-gradient(180deg, rgba(11, 11, 11, 0.14) 0%, rgba(11, 11, 11, 0.22) 55%, rgba(11, 11, 11, 0.72) 100%);
+}
+
+.board-hover-meta {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  color: var(--paper);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.28s ease, transform 0.32s var(--ease);
+  pointer-events: none;
+}
+
+.media-tile.is-board:hover .board-hover-meta,
+.media-tile.is-board:focus-visible .board-hover-meta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.board-hover-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 244, 241, 0.78);
+}
+
+.board-hover-title {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--paper);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 /* Hover-to-Play micro-badge (calm museum look at rest, plays on hover) */
@@ -1867,6 +1958,8 @@ body.has-cursor .cursor {
   max-width: 100%;
   max-height: 78vh;
   object-fit: contain;
+  border-radius: 2px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
 }
 
 .lightbox-nav {
@@ -2041,6 +2134,9 @@ body.has-cursor .cursor {
   .row-4,
   .row-6 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .boards-grid .row-2 {
+    grid-template-columns: 1fr;
   }
   .contact-pair {
     flex-direction: column;
