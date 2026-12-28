@@ -1272,6 +1272,7 @@ body.has-cursor .cursor {
 }
 
 .row-1 { grid-template-columns: 1fr; }
+.row-campaign { grid-template-columns: 5fr 5fr 4fr; }
 .row-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1376,9 +1377,21 @@ body.has-cursor .cursor {
   filter: saturate(1) contrast(1);
 }
 
-/* Curated Team Boards — crisp studio-white museum plates */
+/* Latest Campaign Ads (01a) & Overview (01b) & Curated Team Boards (01c) */
+.campaigns-wrap {
+  margin-top: 0;
+}
+
+.overview-wrap {
+  margin-top: 56px;
+}
+
+.overview-wrap .group-label {
+  margin: 0 0 16px;
+}
+
 .boards-wrap {
-  margin-top: 52px;
+  margin-top: 56px;
 }
 
 .boards-head {
@@ -1399,25 +1412,30 @@ body.has-cursor .cursor {
   gap: 10px 16px;
 }
 
-.media-tile.is-board {
+.media-tile.is-board,
+.media-tile.is-campaign {
   background: #ffffff;
   box-shadow: inset 0 0 0 1px rgba(11, 11, 11, 0.08);
 }
 
-.media-tile.is-board .tile-img {
+.media-tile.is-board .tile-img,
+.media-tile.is-campaign .tile-img {
   transition: transform 0.65s var(--ease), opacity 0.4s ease;
 }
 
-.media-tile.is-board:hover .tile-img {
+.media-tile.is-board:hover .tile-img,
+.media-tile.is-campaign:hover .tile-img {
   transform: scale(1.028);
 }
 
-.media-tile.is-board .tile-veil {
+.media-tile.is-board .tile-veil,
+.media-tile.is-campaign .tile-veil {
   background: linear-gradient(180deg, rgba(11, 11, 11, 0) 45%, rgba(11, 11, 11, 0) 100%);
   transition: background 0.32s ease;
 }
 
-.media-tile.is-board:hover .tile-veil {
+.media-tile.is-board:hover .tile-veil,
+.media-tile.is-campaign:hover .tile-veil {
   background: linear-gradient(180deg, rgba(11, 11, 11, 0.14) 0%, rgba(11, 11, 11, 0.22) 55%, rgba(11, 11, 11, 0.72) 100%);
 }
 
@@ -1439,7 +1457,9 @@ body.has-cursor .cursor {
 }
 
 .media-tile.is-board:hover .board-hover-meta,
-.media-tile.is-board:focus-visible .board-hover-meta {
+.media-tile.is-board:focus-visible .board-hover-meta,
+.media-tile.is-campaign:hover .board-hover-meta,
+.media-tile.is-campaign:focus-visible .board-hover-meta {
   opacity: 1;
   transform: translateY(0);
 }
@@ -2135,7 +2155,8 @@ body.has-cursor .cursor {
   .row-6 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .boards-grid .row-2 {
+  .boards-grid .row-2,
+  .row-campaign {
     grid-template-columns: 1fr;
   }
   .contact-pair {

@@ -18,7 +18,13 @@
       "hero.caption": "งานกราฟิก โมชัน และตัดต่อวิดีโอ — คัดสรรผลงานจริง",
 
       "sec.01.desc": "ภาพสินค้า แบนเนอร์ แบรนด์ดิ้ง และกราฟิกคุมโทนแบรนด์",
-      "sec.01.boardsLabel": "(01b) ผลงานกราฟิกเพิ่มเติม — แบรนด์ดิ้ง โฆษณา & อินโฟกราฟิก",
+      "sec.01.campaignsLabel": "(01a) ผลงานออกแบบแอดล่าสุด — คลินิก · อสังหาฯ · เกษตร & โซลาร์",
+      "sec.01.cAll": "ทั้งหมด",
+      "sec.01.cClinic": "คลินิก",
+      "sec.01.cRealEstate": "อสังหาฯ",
+      "sec.01.cAgriSolar": "เกษตร & โซลาร์",
+      "sec.01.overviewLabel": "(01b) ภาพรวมบริการออกแบบกราฟิก",
+      "sec.01.boardsLabel": "(01c) ผลงานกราฟิกเพิ่มเติม — แบรนด์ดิ้ง โฆษณา & อินโฟกราฟิก",
       "sec.01.bAll": "ทั้งหมด",
       "sec.01.bBrand": "Branding & Packaging",
       "sec.01.bAds": "Ads & Key Visual",
@@ -47,7 +53,13 @@
       "hero.caption": "Selected graphic, motion, and video works — scroll to explore.",
 
       "sec.01.desc": "Product visuals, branding, ad key visuals, and infographics.",
-      "sec.01.boardsLabel": "(01b) Selected Team Boards — Branding, Ads & Infographics",
+      "sec.01.campaignsLabel": "(01a) Latest Campaign Ads — Clinic · Real Estate · Agri & Solar",
+      "sec.01.cAll": "All",
+      "sec.01.cClinic": "Clinic",
+      "sec.01.cRealEstate": "Real Estate",
+      "sec.01.cAgriSolar": "Agri & Solar",
+      "sec.01.overviewLabel": "(01b) Graphic Design Service Showcase",
+      "sec.01.boardsLabel": "(01c) Selected Team Boards — Branding, Ads & Infographics",
       "sec.01.bAll": "All",
       "sec.01.bBrand": "Branding & Packaging",
       "sec.01.bAds": "Ads & Key Visual",
@@ -183,6 +195,8 @@
       isAnimated,
       archive: Boolean(obj.archive),
       curated: Boolean(obj.curated),
+      campaign: Boolean(obj.campaign),
+      series: obj.series || "",
       board: Boolean(obj.board),
       group: obj.group || "",
       layout: obj.layout || "",
@@ -244,7 +258,7 @@
   function veilEl(item) {
     const v = el("span", "tile-veil");
     v.appendChild(el("span", "tile-icon", item.mediaType === "image" ? "+" : "▶"));
-    if (item.board && item.title) {
+    if ((item.board || item.campaign) && item.title) {
       const meta = el("span", "board-hover-meta");
       if (item.tag) meta.appendChild(el("span", "board-hover-tag", item.tag));
       meta.appendChild(el("span", "board-hover-title", item.title));
@@ -356,6 +370,7 @@
     const t = el("button", "media-tile");
     t.type = "button";
     if (item.curated) t.classList.add("is-curated");
+    if (item.campaign) t.classList.add("is-campaign");
     if (item.board) t.classList.add("is-board");
     if (item.layout === "strip") t.classList.add("is-board-strip");
     if (opts.aspectOverride) t.style.aspectRatio = opts.aspectOverride;
@@ -913,8 +928,19 @@
           lists.main[4], // Authentic Flavors
         ].filter(Boolean);
       } else if (section.widget === "peek") {
-        // Original cohesive 1:1 Graphic Design overview slides (8 works)
-        deck = lists.main.filter((it) => !it.board).slice(0, 8);
+        // Showcase 6 newest 1:1 studio campaign ads interleaved across brands + 2 signature covers
+        const squareCampaigns = lists.main.filter((it) => it.campaign && it.aspect === "1:1");
+        const orderedPeek = [
+          squareCampaigns[0], // LUMIÈRE 01
+          squareCampaigns[2], // AURELLE 01
+          squareCampaigns[4], // TAWAN SOLAR 01
+          squareCampaigns[1], // LUMIÈRE 02
+          squareCampaigns[3], // AURELLE 02
+          squareCampaigns[5], // TAWAN SOLAR 02
+        ].filter(Boolean);
+        const signature = lists.main.filter((it) => !it.campaign && !it.board);
+        const extras = [signature[0], signature[6]].filter(Boolean);
+        deck = [...orderedPeek, ...extras];
       } else if (section.widget === "motion") {
         // Top 6 diverse flagship Motion Graphics (only center card animates)
         deck = [
@@ -1147,14 +1173,77 @@
 
   function buildGalleryGraphics(section, lists) {
     const g = el("div", "gallery gallery-band");
-    const signature = lists.main.filter((it) => !it.board);
+    const campaigns = lists.main.filter((it) => it.campaign);
+    const signature = lists.main.filter((it) => !it.campaign && !it.board);
     const boards = lists.main.filter((it) => it.board);
-    withList(signature);
 
-    // Part (01a): Cohesive 1:1 signature graphic slides -> 4 + 4
-    appendRhythmicRows(g, signature, [4, 4]);
+    // Part (01a): Latest Campaign Ads — 3 brand series (5fr 5fr 4fr equal-height rows: 1:1 + 1:1 + 4:5, zero crop!)
+    if (campaigns.length) {
+      const cWrap = el("div", "campaigns-wrap");
+      const cHead = el("div", "boards-head");
+      const cLabel = el("div", "group-label");
+      cLabel.dataset.i18n = "sec.01.campaignsLabel";
+      cHead.appendChild(cLabel);
 
-    // Part (01b): Curated Team Boards (Branding, Ads & Key Visual, Clinic & Infographic)
+      const cTabsEl = el("div", "archive-tabs boards-tabs");
+      const cTabDefs = [
+        { key: "all", i18n: "sec.01.cAll" },
+        { key: "clinic", i18n: "sec.01.cClinic" },
+        { key: "realestate", i18n: "sec.01.cRealEstate" },
+        { key: "agrisolar", i18n: "sec.01.cAgriSolar" },
+      ];
+      let activeSeries = "all";
+      const cGridEl = el("div", "campaigns-grid");
+
+      function renderCampaigns() {
+        cGridEl.innerHTML = "";
+        const seriesOrder = ["clinic", "realestate", "agrisolar"];
+        const visibleSeries = activeSeries === "all" ? seriesOrder : [activeSeries];
+        const orderedAll = [];
+
+        visibleSeries.forEach((sKey) => {
+          const group = campaigns.filter((it) => it.series === sKey);
+          if (!group.length) return;
+          group.forEach((it) => orderedAll.push(it));
+          const r = el("div", "flush-grid flush-row row-campaign");
+          group.forEach((it, idx) => r.appendChild(tile(it, orderedAll.length - group.length + idx)));
+          cGridEl.appendChild(r);
+        });
+        withList(orderedAll);
+      }
+
+      const cTabBtns = [];
+      cTabDefs.forEach((td, ti) => {
+        const tb = el("button", "archive-tab" + (ti === 0 ? " is-active" : ""));
+        tb.type = "button";
+        tb.dataset.i18n = td.i18n;
+        tb.addEventListener("click", () => {
+          activeSeries = td.key;
+          cTabBtns.forEach((x) => x.classList.toggle("is-active", x === tb));
+          renderCampaigns();
+        });
+        cTabBtns.push(tb);
+        cTabsEl.appendChild(tb);
+      });
+
+      cHead.appendChild(cTabsEl);
+      cWrap.append(cHead, cGridEl);
+      renderCampaigns();
+      g.appendChild(cWrap);
+    }
+
+    // Part (01b): Cohesive 1:1 signature graphic overview slides -> 4 + 4
+    if (signature.length) {
+      withList(signature);
+      const oWrap = el("div", "overview-wrap");
+      const oLabel = el("div", "group-label");
+      oLabel.dataset.i18n = "sec.01.overviewLabel";
+      oWrap.appendChild(oLabel);
+      appendRhythmicRows(oWrap, signature, [4, 4]);
+      g.appendChild(oWrap);
+    }
+
+    // Part (01c): Curated Team Boards (Branding, Ads & Key Visual, Clinic & Infographic)
     if (boards.length) {
       const wrap = el("div", "boards-wrap");
       const head = el("div", "boards-head");
@@ -1637,13 +1726,16 @@
     const gfx = catItems(["graphics"]);
     const mot = catItems(["motion"]);
     const sht = catItems(["shortform"]);
+    const sphereBoard = gfx.find((it) => /the-sphere-campaign/.test(it.url));
+    const laysBoard = gfx.find((it) => /lays-stax-keyvisual/.test(it.url));
+    const maeAoi = gfx.find((it) => /mae-aoi-signage/.test(it.url));
     const slidesData = [
-      { ...mot[0], src: mot[0]?.thumb }, // LUMÈA Botanical Poster (16:9, zero clipped text)
-      { ...gfx[8], src: gfx[8]?.thumb }, // THE SPHERE Campaign Board (16:10, luxury dark editorial)
-      { ...gfx[6], src: gfx[6]?.url },   // Mae Aoi Signage Mockup (landscape, clean framing)
-      { ...mot[6], src: mot[6]?.thumb }, // BRAND OPENER Poster
-      { ...sht[9], src: sht[9]?.thumb }, // SUMI GRILL Poster
-      { ...mot[7], src: mot[7]?.thumb }, // PRODUCT SPEC HUD Poster
+      { ...mot[0], src: mot[0]?.thumb },         // LUMÈA Botanical Poster (16:9, zero clipped text)
+      sphereBoard && { ...sphereBoard, src: sphereBoard.thumb }, // THE SPHERE Campaign Board
+      laysBoard && { ...laysBoard, src: laysBoard.thumb },       // LAY'S STAX Key Visual
+      maeAoi && { ...maeAoi, src: maeAoi.url },  // Mae Aoi Signage Mockup
+      { ...mot[6], src: mot[6]?.thumb },         // BRAND OPENER Poster
+      { ...sht[9], src: sht[9]?.thumb },         // SUMI GRILL Poster
     ].filter((it) => it && (it.src || it.thumb));
     if (!slidesData.length) return;
 
