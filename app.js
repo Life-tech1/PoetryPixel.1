@@ -37,7 +37,9 @@
       "archive.tiktok": "TikTok",
       "archive.showMore": "+ ดูคลังผลงานทั้งหมด",
       "archive.showLess": "− ย่อรายการ",
-      "sec.05.desc": "ภาพนิ่งขยับได้ อินโทร และโมชันประกอบคลิป",
+      "sec.05.desc": "โฆษณาสินค้า 3D ภาพประกอบเคลื่อนไหว และการ์ดอวยพร",
+      "sec.05.films": "(05a) หนังสั้นจากสตูดิโอ",
+      "sec.05.more": "งานโมชันและลูปเพิ่มเติม",
       "sec.05.archiveLabel": "(05b) คลังงาน Motion ลูกค้า",
 
       "sec.less": "− ย่อลง",
@@ -66,7 +68,9 @@
       "archive.tiktok": "TikTok",
       "archive.showMore": "+ Expand archive",
       "archive.showLess": "− Collapse archive",
-      "sec.05.desc": "Motion graphics, intros, and moving visuals.",
+      "sec.05.desc": "3D product films, animated illustrations and greetings.",
+      "sec.05.films": "(05a) Studio Films",
+      "sec.05.more": "More Motion & Loops",
       "sec.05.archiveLabel": "(05b) Client Motion Archive",
 
       "sec.less": "− Show fewer",
@@ -180,6 +184,8 @@
       aspect,
       thumb,
       poster,
+      preview: obj.preview || "",
+      duration: obj.duration || "",
       isAnimated,
       archive: Boolean(obj.archive),
       curated: Boolean(obj.curated),
@@ -724,14 +730,59 @@
     };
   }
 
+  // Leave the high-resolution poster visible until a muted preview starts.
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const previews = new Set();
+  function syncPreviews() {
+    const enabled = !document.hidden && !motionPreference.matches &&
+      !navigator.connection?.saveData && !lightbox.classList.contains("open");
+    previews.forEach((video) => {
+      const card = video.closest(".motion-card");
+      if (!enabled || (card && !card.classList.contains("is-center"))) {
+        video.pause();
+        video.classList.remove("visible");
+        return;
+      }
+      if (!video.src) video.src = video.dataset.src;
+      if (video.paused) video.play().catch(() => video.classList.remove("visible"));
+    });
+  }
+  const previewObserver = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, intersectionRatio }) => {
+      if (intersectionRatio >= 0.28) previews.add(target);
+      else {
+        previews.delete(target);
+        target.pause();
+        target.classList.remove("visible");
+      }
+    });
+    syncPreviews();
+  }, { threshold: [0, 0.28] });
+  document.addEventListener("visibilitychange", syncPreviews);
+  motionPreference.addEventListener("change", syncPreviews);
+
+  function mountPreview(target, item) {
+    const video = el("video", "film-preview");
+    video.muted = video.defaultMuted = video.loop = video.playsInline = true;
+    video.setAttribute("aria-hidden", "true");
+    video.preload = "none";
+    video.dataset.src = item.preview;
+    video.addEventListener("playing", () => video.classList.add("visible"));
+    target.appendChild(video);
+    previewObserver.observe(video);
+  }
+
   function buildMotion(deck, onFrontChange) {
     const wrap = el("div", "motion-deck");
     const N = deck.length;
+    wrap.classList.toggle("has-films", deck.some((item) => item.preview));
     const cards = deck.map((item, di) => {
       const c = el("button", "motion-card");
       c.type = "button";
+      c.setAttribute("aria-label", item.title);
       c.dataset.cursor = cursorFor(item);
       setCardMedia(c, item, pad(di));
+      if (item.preview) mountPreview(c, item);
       wrap.appendChild(c);
       return c;
     });
@@ -757,6 +808,7 @@
         if (teleport) requestAnimationFrame(() => c.classList.remove("no-anim"));
       });
       syncFrontAnimation(cards, deck, center);
+      syncPreviews();
       onFrontChange && onFrontChange(center);
     }
 
@@ -918,15 +970,8 @@
         // Cohesive 1:1 Graphic Design overview slides (8 works)
         deck = lists.main.filter((it) => !it.board).slice(0, 8);
       } else if (section.widget === "motion") {
-        // Top 6 diverse flagship Motion Graphics (only center card animates)
-        deck = [
-          lists.main[0],  // LUMÈA Botanical
-          lists.main[6],  // Brand Opener
-          lists.main[7],  // Product Spec HUD
-          lists.main[8],  // UI Micro-Motion
-          lists.main[4],  // Swiss Kinetic Type
-          lists.main[10], // Clinical Glass
-        ].filter(Boolean);
+        deck = lists.main.filter((item) => item.preview && !item.archive);
+        if (!deck.length) deck = lists.main.filter((item) => item.isAnimated).slice(0, 6);
       } else {
         deck = lists.main.slice(0, Math.min(6, lists.main.length));
       }
@@ -1138,8 +1183,31 @@
     const archived = lists.main.filter((it) => it.archive);
     withList(visual);
 
-    // 12 flagship motion loops + 3 clean 16:9 studio motion videos -> 5 clean 3-up rows
-    appendRhythmicRows(g, visual, [3, 3, 3, 3, 3], { aspectOverride: "16 / 9" });
+    const films = visual.filter((it) => it.preview);
+    const other = visual.filter((it) => !it.preview);
+    if (films.length) {
+      const heading = el("h4", "group-label films-heading");
+      heading.dataset.i18n = "sec.05.films";
+      const grid = el("div", "flush-grid studio-films");
+      grid.id = "studio-films";
+      films.forEach((item, i) => {
+        const figure = el("figure", "studio-film");
+        const button = tile(item, i);
+        mountPreview(button, item);
+        button.appendChild(el("span", "film-time", "▶  " + item.duration));
+        const caption = el("figcaption", "film-caption");
+        caption.append(el("span", "film-name", item.title), el("span", "film-tag", item.tag));
+        figure.append(button, caption);
+        grid.appendChild(figure);
+      });
+      g.append(heading, grid);
+      if (other.length) {
+        const more = el("h4", "group-label");
+        more.dataset.i18n = "sec.05.more";
+        g.appendChild(more);
+      }
+    }
+    appendRhythmicRows(g, other, [3], { aspectOverride: "16 / 9" });
 
     if (archived.length) {
       g.appendChild(buildArchiveIndex(archived, { labelKey: "sec.05.archiveLabel", initialVisible: 6 }));
@@ -1296,6 +1364,7 @@
     lightboxTitle.textContent = item.title || "Project";
     lightboxCount.textContent = `${String(lightboxIndex + 1).padStart(2, "0")} / ${String(lightboxList.length).padStart(2, "0")}`;
     lightboxExternal.href = item.url || "#";
+    lightboxMedia.querySelector("video")?.pause();
     lightboxMedia.classList.toggle("is-portrait", item.aspect === "9:16");
     lightboxMedia.innerHTML = "";
 
@@ -1307,6 +1376,8 @@
     } else if (item.platform === "video") {
       const vid = document.createElement("video");
       vid.controls = true;
+      vid.setAttribute("aria-label", item.title);
+      vid.loop = Boolean(item.preview);
       vid.autoplay = true;
       vid.playsInline = true;
       vid.preload = "auto";
@@ -1341,12 +1412,14 @@
     lightboxIndex = Math.max(0, list.indexOf(item));
     renderLightbox();
     lightbox.classList.add("open");
+    syncPreviews();
     lightbox.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
   }
 
   function closeLightbox() {
     lightbox.classList.remove("open");
+    syncPreviews();
     lightbox.setAttribute("aria-hidden", "true");
     lightboxMedia.querySelectorAll("video").forEach((v) => {
       try { v.pause(); } catch {}
@@ -1646,7 +1719,7 @@
     if (!track || !frameBtn) return;
 
     const gfx = catItems(["graphics"]);
-    const mot = catItems(["motion"]);
+    const mot = catItems(["motion"]).filter((it) => it.isAnimated);
     const sht = catItems(["shortform"]);
     const sphereBoard = gfx.find((it) => /the-sphere-campaign/.test(it.url));
     const laysBoard = gfx.find((it) => /lays-stax-keyvisual/.test(it.url));
@@ -1694,7 +1767,7 @@
     // Continuous Cinema Rack-Focus: blocks softly unblur as they enter from bottom,
     // stay 100% razor-sharp in the middle sweet spot, and gently soften as they exit top.
     const blocks = Array.from(
-      document.querySelectorAll(".kinetic, .intro-left, .flush-row, .group-label, .archive-wrap, .contact-pair")
+      document.querySelectorAll(".kinetic, .intro-left, .flush-row, .group-label:not(.films-heading), .archive-wrap, .contact-pair")
     );
     blocks.forEach((b) => b.classList.add("focus-block"));
 

@@ -218,7 +218,11 @@ window.PORTFOLIO_CONFIG = {
       descEn: "Motion graphics, visual effects, and bespoke creative productions",
       defaultAspect: "16:9",
       items: [
-        // 12 Flagship 16:9 Motion Loops (Static Hero Poster at rest -> Hover-to-Play WebP)
+        // Original portrait films. The muted, small previews are separate from full playback.
+        { url: "assets/motion/yuzu.mp4", poster: "assets/motion/yuzu.jpg", preview: "assets/motion/yuzu-preview.mp4", title: "YUZU — Sip the Sun", tag: "3D Product Concept", duration: "00:10", aspect: "9:16" },
+        { url: "assets/motion/bangkok.mp4", poster: "assets/motion/bangkok.jpg", preview: "assets/motion/bangkok-preview.mp4", title: "บางกอก — Bangkok at Dusk", tag: "2D Animated Postcard", duration: "00:09", aspect: "9:16" },
+        { url: "assets/motion/christmas-letter.mp4", poster: "assets/motion/christmas-letter.jpg", preview: "assets/motion/christmas-letter-preview.mp4", title: "A Christmas Letter", tag: "3D Greeting Card", duration: "00:09", aspect: "9:16" },
+        // 12 widescreen motion loops
         { url: "assets/motion/motion_01.webp", poster: "assets/motion/motion_01_poster.jpg", title: "LUMÈA — Botanical Light Sweep", tag: "Motion Loop", type: "image", aspect: "16:9" },
         { url: "assets/motion/motion_02.webp", poster: "assets/motion/motion_02_poster.jpg", title: "VOLT PRO — Kinetic Pulse & Flare", tag: "Motion Loop", type: "image", aspect: "16:9" },
         { url: "assets/motion/motion_03.webp", poster: "assets/motion/motion_03_poster.jpg", title: "AURA CLINIC — Optical Wipe", tag: "Motion Loop", type: "image", aspect: "16:9" },

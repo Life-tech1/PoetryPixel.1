@@ -2204,3 +2204,83 @@ body.has-cursor .cursor {
     width: 230px;
   }
 }
+
+/* Motion originals — keep the 9:16 frame intact from poster to cinema. */
+.motion-deck { --step: clamp(76px, 26vw, 146px); }
+.motion-deck.has-films .motion-card {
+  width: clamp(118px, 36vw, 180px);
+  aspect-ratio: 9 / 16;
+}
+.motion-deck .is-left {
+  transform: translate3d(calc(-50% - var(--step)), calc(-50% + 10px), 0) rotate(-4deg) scale(.90);
+}
+.motion-deck .is-right {
+  transform: translate3d(calc(-50% + var(--step)), calc(-50% + 10px), 0) rotate(4deg) scale(.90);
+}
+.film-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity .24s ease;
+  pointer-events: none;
+}
+.film-preview.visible { opacity: 1; }
+#s05 h4.group-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .025em;
+  color: var(--ink-soft);
+}
+#s05 .films-heading { margin-top: 0; }
+.studio-films {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  scroll-margin-top: 110px;
+}
+.studio-film .media-tile:hover .tile-img { transform: none; }
+.studio-film .media-tile:hover .tile-veil { background: rgba(11,11,11,.09); }
+.film-time {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(11,11,11,.7);
+  color: var(--paper);
+  font: 11px/1.2 var(--font-mono);
+  padding: 5px 8px;
+  border-radius: 2px;
+  white-space: pre;
+}
+.film-caption { display: grid; gap: 4px; padding: 12px 0 0; }
+.film-name { font-size: 15px; font-weight: 500; }
+.film-tag {
+  color: var(--ink-soft);
+  font: 10px/1.35 var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+@media (max-width: 780px) {
+  .motion-deck { height: clamp(222px, 68vw, 340px); }
+  .motion-deck.has-films .motion-card { translate: none; }
+}
+@media (max-width: 640px) {
+  .studio-films { grid-template-columns: 1fr; gap: 32px; }
+  .studio-film { width: min(100%, 380px); margin: auto; }
+  .lightbox:has(.is-portrait video) .lightbox-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lightbox:has(.is-portrait video) .lightbox-title {
+    flex-basis: 100%;
+    order: 1;
+  }
+  .lightbox-stage:has(.is-portrait video) { padding-bottom: 48px; }
+  .lightbox-stage:has(.is-portrait video) .lightbox-nav {
+    top: auto;
+    bottom: 0;
+    transform: none;
+  }
+  .lightbox-media.is-portrait video { max-height: min(75dvh, 100dvh - 158px); }
+}
