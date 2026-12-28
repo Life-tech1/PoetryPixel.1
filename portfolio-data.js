@@ -136,16 +136,10 @@ window.PORTFOLIO_CONFIG = {
         { url: "assets/videos/corner-go-tvc.mp4", poster: "assets/videos/corner-go-tvc_poster.jpg", title: "CORNER GO — Launch TVC", tag: "TVC 9:16", aspect: "9:16", type: "video" },
         { url: "assets/videos/corner-iphone-safe.mp4", poster: "assets/videos/corner-iphone-safe_poster.jpg", title: "CORNER MOBILE — ผ่อน iPhone ที่ไหนปลอดภัย (P'First)", tag: "Product Reel", aspect: "9:16", type: "video" },
         { url: "assets/videos/corner-go-gun.mp4", poster: "assets/videos/corner-go-gun_poster.jpg", title: "CORNER GO — P'Gun Campaign", tag: "Campaign Reel", aspect: "9:16", type: "video" },
-        // Row 1 — 5 Flagship Behance Multi-Cut Vertical Reels (Static Poster at rest -> Hover-to-Play WebP)
-        { url: "assets/shorts/short_01.webp", poster: "assets/shorts/short_01_poster.jpg", title: "AUTHENTIC FLAVORS — Thai Culinary Reel", tag: "Food & Dining", aspect: "9:16", type: "image" },
-        { url: "assets/shorts/short_02.webp", poster: "assets/shorts/short_02_poster.jpg", title: "WEEKEND VIBE — Ari Cafe Reel", tag: "F&B Reel", aspect: "9:16", type: "image" },
-        { url: "assets/shorts/short_03.webp", poster: "assets/shorts/short_03_poster.jpg", title: "MONO — Timeline & Edit Reel", tag: "Studio Edit", aspect: "9:16", type: "image" },
-        { url: "assets/shorts/short_04.webp", poster: "assets/shorts/short_04_poster.jpg", title: "GLOW PROTOCOL — Clinic Skincare Reel", tag: "Clinic Reel", aspect: "9:16", type: "image" },
-        { url: "assets/shorts/short_05.webp", poster: "assets/shorts/short_05_poster.jpg", title: "MEGA FLASH 12.12 — Live Commerce Reel", tag: "E-Commerce", aspect: "9:16", type: "image" },
-        // Row 2 — Sumi Grill 3-Reel Campaign Series
-        { url: "assets/shorts/short_06.webp", poster: "assets/shorts/short_06_poster.jpg", title: "SUMI GRILL — Crafted to Delight", tag: "Restaurant Reel", aspect: "9:16", type: "image" },
-        { url: "assets/shorts/short_07.webp", poster: "assets/shorts/short_07_poster.jpg", title: "SUMI GRILL — Fire & Precision", tag: "Restaurant Reel", aspect: "9:16", type: "image" },
-        { url: "assets/shorts/short_08.webp", poster: "assets/shorts/short_08_poster.jpg", title: "SUMI GRILL — Every Detail Counts", tag: "Restaurant Reel", aspect: "9:16", type: "image" },
+        // Independent food edits
+        { url: "assets/food-reels/pizza-pickup.mp4", poster: "assets/food-reels/pizza-pickup.jpg", title: "Pizza Pickup — พากย์ไทย", tag: "Food Reel · Personal Project", aspect: "9:16", type: "video" },
+        { url: "assets/food-reels/tacos-after-dark.mp4", poster: "assets/food-reels/tacos-after-dark.jpg", title: "Tacos After Dark", tag: "Food Reel · Personal Project", aspect: "9:16", type: "video" },
+        { url: "assets/food-reels/berry-pair.mp4", poster: "assets/food-reels/berry-pair.jpg", title: "Berry Pair — ครัวซองต์ vs นมสด", tag: "Food Reel · Personal Project", aspect: "9:16", type: "video" },
         // Hidden older client reels (preserved in comments if needed later)
         // { url: "https://youtube.com/shorts/TVIm8bYkTaE", title: "PROVAMED — Mirror Acne Skincare", tag: "Skincare Reel", curated: true },
         // { url: "https://drive.google.com/file/d/1Bw9gd9U1zM5f-c_g8tiqC1L9_zlXVXl9/view", title: "CREATOR MIC — Studio Audio Review", tag: "Tech Gear", curated: true },

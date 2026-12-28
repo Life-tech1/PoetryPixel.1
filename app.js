@@ -963,8 +963,8 @@
           lists.main[1], // CORNER GO Launch TVC
           lists.main[2], // CORNER MOBILE iPhone Duo (P'First)
           lists.main[3], // CORNER GO P'Gun Campaign
-          lists.main[9], // SUMI GRILL Crafted
-          lists.main[4], // Authentic Flavors
+          lists.main[5], // Tacos After Dark
+          lists.main[4], // Pizza Pickup
         ].filter(Boolean);
       } else if (section.widget === "peek") {
         // Cohesive 1:1 Graphic Design overview slides (8 works)
@@ -1126,8 +1126,8 @@
     const archived = lists.main.filter((it) => it.archive);
     withList(visual);
 
-    // 4 latest client TVC/Reels + 8 flagship reels -> 4 + 5 + 3 = 12
-    appendRhythmicRows(g, visual, [4, 5, 3]);
+    // Client work followed by three food reels
+    appendRhythmicRows(g, visual, [4, 3]);
 
     const archivePool = [...archived, ...lists.tiktok];
     if (archivePool.length) {
@@ -1730,7 +1730,7 @@
       laysBoard && { ...laysBoard, src: laysBoard.thumb },       // LAY'S STAX Key Visual
       maeAoi && { ...maeAoi, src: maeAoi.url },  // Mae Aoi Signage Mockup
       { ...mot[6], src: mot[6]?.thumb },         // BRAND OPENER Poster
-      { ...sht[9], src: sht[9]?.thumb },         // SUMI GRILL Poster
+      { ...sht[6], src: sht[6]?.thumb },         // Berry Pair Poster
     ].filter((it) => it && (it.src || it.thumb));
     if (!slidesData.length) return;
 
