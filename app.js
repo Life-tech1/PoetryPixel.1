@@ -18,13 +18,7 @@
       "hero.caption": "งานกราฟิก โมชัน และตัดต่อวิดีโอ — คัดสรรผลงานจริง",
 
       "sec.01.desc": "ภาพสินค้า แบนเนอร์ แบรนด์ดิ้ง และกราฟิกคุมโทนแบรนด์",
-      "sec.01.campaignsLabel": "(01a) ผลงานออกแบบแอดล่าสุด — คลินิก · อสังหาฯ · เกษตร & โซลาร์",
-      "sec.01.cAll": "ทั้งหมด",
-      "sec.01.cClinic": "คลินิก",
-      "sec.01.cRealEstate": "อสังหาฯ",
-      "sec.01.cAgriSolar": "เกษตร & โซลาร์",
-      "sec.01.overviewLabel": "(01b) ภาพรวมบริการออกแบบกราฟิก",
-      "sec.01.boardsLabel": "(01c) ผลงานกราฟิกเพิ่มเติม — แบรนด์ดิ้ง โฆษณา & อินโฟกราฟิก",
+      "sec.01.boardsLabel": "(01b) ผลงานกราฟิกเพิ่มเติม — แบรนด์ดิ้ง โฆษณา & อินโฟกราฟิก",
       "sec.01.bAll": "ทั้งหมด",
       "sec.01.bBrand": "Branding & Packaging",
       "sec.01.bAds": "Ads & Key Visual",
@@ -53,13 +47,7 @@
       "hero.caption": "Selected graphic, motion, and video works — scroll to explore.",
 
       "sec.01.desc": "Product visuals, branding, ad key visuals, and infographics.",
-      "sec.01.campaignsLabel": "(01a) Latest Campaign Ads — Clinic · Real Estate · Agri & Solar",
-      "sec.01.cAll": "All",
-      "sec.01.cClinic": "Clinic",
-      "sec.01.cRealEstate": "Real Estate",
-      "sec.01.cAgriSolar": "Agri & Solar",
-      "sec.01.overviewLabel": "(01b) Graphic Design Service Showcase",
-      "sec.01.boardsLabel": "(01c) Selected Team Boards — Branding, Ads & Infographics",
+      "sec.01.boardsLabel": "(01b) Selected Client Boards — Branding, Ads & Infographics",
       "sec.01.bAll": "All",
       "sec.01.bBrand": "Branding & Packaging",
       "sec.01.bAds": "Ads & Key Visual",
@@ -195,8 +183,7 @@
       isAnimated,
       archive: Boolean(obj.archive),
       curated: Boolean(obj.curated),
-      campaign: Boolean(obj.campaign),
-      series: obj.series || "",
+      featuredBoard: Boolean(obj.featuredBoard),
       board: Boolean(obj.board),
       group: obj.group || "",
       layout: obj.layout || "",
@@ -928,19 +915,8 @@
           lists.main[4], // Authentic Flavors
         ].filter(Boolean);
       } else if (section.widget === "peek") {
-        // Showcase 6 newest 1:1 studio campaign ads interleaved across brands + 2 signature covers
-        const squareCampaigns = lists.main.filter((it) => it.campaign && it.aspect === "1:1");
-        const orderedPeek = [
-          squareCampaigns[0], // LUMIÈRE 01
-          squareCampaigns[2], // AURELLE 01
-          squareCampaigns[4], // TAWAN SOLAR 01
-          squareCampaigns[1], // LUMIÈRE 02
-          squareCampaigns[3], // AURELLE 02
-          squareCampaigns[5], // TAWAN SOLAR 02
-        ].filter(Boolean);
-        const signature = lists.main.filter((it) => !it.campaign && !it.board);
-        const extras = [signature[0], signature[6]].filter(Boolean);
-        deck = [...orderedPeek, ...extras];
+        // Cohesive 1:1 Graphic Design overview slides (8 works)
+        deck = lists.main.filter((it) => !it.board).slice(0, 8);
       } else if (section.widget === "motion") {
         // Top 6 diverse flagship Motion Graphics (only center card animates)
         deck = [
@@ -1173,77 +1149,14 @@
 
   function buildGalleryGraphics(section, lists) {
     const g = el("div", "gallery gallery-band");
-    const campaigns = lists.main.filter((it) => it.campaign);
-    const signature = lists.main.filter((it) => !it.campaign && !it.board);
+    const signature = lists.main.filter((it) => !it.board);
     const boards = lists.main.filter((it) => it.board);
 
-    // Part (01a): Latest Campaign Ads — 3 brand series (5fr 5fr 4fr equal-height rows: 1:1 + 1:1 + 4:5, zero crop!)
-    if (campaigns.length) {
-      const cWrap = el("div", "campaigns-wrap");
-      const cHead = el("div", "boards-head");
-      const cLabel = el("div", "group-label");
-      cLabel.dataset.i18n = "sec.01.campaignsLabel";
-      cHead.appendChild(cLabel);
+    // Part (01a): Cohesive 1:1 signature graphic overview slides -> 4 + 4
+    withList(signature);
+    appendRhythmicRows(g, signature, [4, 4]);
 
-      const cTabsEl = el("div", "archive-tabs boards-tabs");
-      const cTabDefs = [
-        { key: "all", i18n: "sec.01.cAll" },
-        { key: "clinic", i18n: "sec.01.cClinic" },
-        { key: "realestate", i18n: "sec.01.cRealEstate" },
-        { key: "agrisolar", i18n: "sec.01.cAgriSolar" },
-      ];
-      let activeSeries = "all";
-      const cGridEl = el("div", "campaigns-grid");
-
-      function renderCampaigns() {
-        cGridEl.innerHTML = "";
-        const seriesOrder = ["clinic", "realestate", "agrisolar"];
-        const visibleSeries = activeSeries === "all" ? seriesOrder : [activeSeries];
-        const orderedAll = [];
-
-        visibleSeries.forEach((sKey) => {
-          const group = campaigns.filter((it) => it.series === sKey);
-          if (!group.length) return;
-          group.forEach((it) => orderedAll.push(it));
-          const r = el("div", "flush-grid flush-row row-campaign");
-          group.forEach((it, idx) => r.appendChild(tile(it, orderedAll.length - group.length + idx)));
-          cGridEl.appendChild(r);
-        });
-        withList(orderedAll);
-      }
-
-      const cTabBtns = [];
-      cTabDefs.forEach((td, ti) => {
-        const tb = el("button", "archive-tab" + (ti === 0 ? " is-active" : ""));
-        tb.type = "button";
-        tb.dataset.i18n = td.i18n;
-        tb.addEventListener("click", () => {
-          activeSeries = td.key;
-          cTabBtns.forEach((x) => x.classList.toggle("is-active", x === tb));
-          renderCampaigns();
-        });
-        cTabBtns.push(tb);
-        cTabsEl.appendChild(tb);
-      });
-
-      cHead.appendChild(cTabsEl);
-      cWrap.append(cHead, cGridEl);
-      renderCampaigns();
-      g.appendChild(cWrap);
-    }
-
-    // Part (01b): Cohesive 1:1 signature graphic overview slides -> 4 + 4
-    if (signature.length) {
-      withList(signature);
-      const oWrap = el("div", "overview-wrap");
-      const oLabel = el("div", "group-label");
-      oLabel.dataset.i18n = "sec.01.overviewLabel";
-      oWrap.appendChild(oLabel);
-      appendRhythmicRows(oWrap, signature, [4, 4]);
-      g.appendChild(oWrap);
-    }
-
-    // Part (01c): Curated Team Boards (Branding, Ads & Key Visual, Clinic & Infographic)
+    // Part (01b): Unified Curated Client & Studio Boards (matching studio-white museum plates)
     if (boards.length) {
       const wrap = el("div", "boards-wrap");
       const head = el("div", "boards-head");
@@ -1264,10 +1177,18 @@
       function renderBoards() {
         gridEl.innerHTML = "";
         const visible = activeGroup === "all" ? boards : boards.filter((b) => b.group === activeGroup);
-        const std = visible.filter((b) => b.layout !== "strip");
-        const strips = visible.filter((b) => b.layout === "strip");
-        withList([...std, ...strips]);
+        const leadStrips = activeGroup === "all" || activeGroup === "info"
+          ? visible.filter((b) => b.featuredBoard && b.layout === "strip")
+          : [];
+        const rest = visible.filter((b) => !leadStrips.includes(b));
+        const std = rest.filter((b) => b.layout !== "strip");
+        const strips = rest.filter((b) => b.layout === "strip");
+        withList([...leadStrips, ...std, ...strips]);
 
+        if (leadStrips.length) {
+          const leadPattern = leadStrips.length % 2 === 1 ? [1, 2, 2] : [2, 2];
+          appendRhythmicRows(gridEl, leadStrips, leadPattern, { aspectOverride: "47 / 20" });
+        }
         if (std.length) {
           const stdPattern =
             std.length === 1 ? [1] :
@@ -1277,7 +1198,8 @@
           appendRhythmicRows(gridEl, std, stdPattern, { aspectOverride: stdAspect });
         }
         if (strips.length) {
-          appendRhythmicRows(gridEl, strips, [2, 2, 2], { aspectOverride: "47 / 20" });
+          const stripPattern = strips.length % 2 === 1 ? [1, 2, 2, 2] : [2, 2, 2, 2];
+          appendRhythmicRows(gridEl, strips, stripPattern, { aspectOverride: "47 / 20" });
         }
       }
 
